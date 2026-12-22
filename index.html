@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MatherDak — আপনার জেলার লাইভ স্পোর্টস টুর্নামেন্ট</title>
+<meta name="description" content="MatherDak — বাংলাদেশের সব জেলার লাইভ ব্যাডমিন্টন, ক্রিকেট, ফুটবল টুর্নামেন্ট খুঁজুন, জয়েন করুন, বিকাশ/নগদে পেমেন্ট করুন।" />
+<meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX" />
+<link rel="icon" href="https://i.ibb.co.com/274shhSg/image-68f00ac8.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- AdSense স্ক্রিপ্ট — অনুমোদনের পর ca-pub-XXXXXXXXXXXXXXXX এর জায়গায় আপনার আইডি বসান -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F7F7F8; --text:#111111; --text-body:#4A4A4A;
+  --text-muted:#8A8A8A; --border:#E5E5E5; --live:#E53935; --success:#2E7D32;
+  --full:#757575; --focus:#111111; --radius:14px; --radius-sm:10px;
+  --maxw:1120px; --pad:16px; --transition:200ms ease;
+  --credit-green:#16A34A;
+}
+[data-theme="dark"]{
+  --bg:#0E0E10; --bg-soft:#17171A; --text:#F5F5F5; --text-body:#C9C9CE;
+  --text-muted:#8E8E96; --border:#2A2A2F; --live:#FF5A55; --success:#4CAF50;
+  --full:#9A9AA2; --focus:#FFFFFF; --credit-green:#4ADE80;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Hind Siliguri","Inter",system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--text-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;transition:background var(--transition),color var(--transition)}
+h1,h2,h3,h4{color:var(--text);line-height:1.3;font-weight:700}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.hide{display:none!important}
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+
+/* হেডার */
+.site-header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid var(--border)}
+.brand-name{font-weight:700;color:var(--text);font-size:18px;letter-spacing:-.02em}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.icon-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  border:1px solid var(--border);background:var(--bg);transition:background var(--transition),transform var(--transition)}
+.icon-btn:hover{background:var(--bg-soft)} .icon-btn:active{transform:scale(.96)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;
+  transition:background var(--transition),transform var(--transition),border-color var(--transition)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--text);color:var(--bg)} .btn-primary:hover{opacity:.9}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--bg-soft)}
+.btn-sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.hide-mobile{display:none}
+@media(min-width:820px){.hide-mobile{display:inline-flex}}
+.profile-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);
+  display:grid;place-items:center;overflow:hidden;background:var(--bg-soft);padding:0;transition:transform var(--transition)}
+.profile-btn:hover{transform:scale(1.04)}
+.profile-btn img{width:100%;height:100%;object-fit:cover}
+.profile-btn .initial{font-weight:700;color:var(--text);font-size:15px}
+
+/* হিরো */
+.hero{padding:32px 0 8px}
+.hero-tagline{font-size:clamp(24px,5vw,40px);letter-spacing:-.03em;color:var(--text);max-width:760px}
+.hero-sub{color:var(--text-muted);margin-top:8px;max-width:600px;font-size:16px}
+.location-bar{margin-top:24px;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--bg-soft);padding:16px;display:flex;flex-direction:column;gap:12px}
+.location-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.location-status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-body);flex:1 1 220px}
+.loc-pin{width:20px;height:20px;flex:none;color:var(--text)}
+.district-picker{position:relative;flex:1 1 240px;min-width:220px}
+.district-btn{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between;gap:8px}
+.district-btn:hover{border-color:var(--text)}
+.district-panel{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px;box-shadow:0 12px 32px rgba(0,0,0,.08);display:none}
+.district-panel.open{display:block}
+.district-search{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg-soft);color:var(--text);font-family:inherit;font-size:14px;margin-bottom:8px}
+.district-list{max-height:260px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+@media(min-width:520px){.district-list{grid-template-columns:1fr 1fr 1fr}}
+.district-item{padding:8px 10px;border-radius:8px;font-size:14px;color:var(--text-body);
+  text-align:left;background:transparent;border:none;cursor:pointer}
+.district-item:hover{background:var(--bg-soft);color:var(--text)}
+.district-item[aria-selected="true"]{background:var(--text);color:var(--bg);font-weight:600}
+
+.search-wrap{position:relative;margin-top:16px}
+.search-input{width:100%;min-height:52px;padding:0 48px 0 16px;border:1px solid var(--border);
+  border-radius:var(--radius);background:var(--bg);color:var(--text);font-size:16px;font-family:inherit}
+.search-input:focus{border-color:var(--text);outline:none}
+.search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--text-muted);pointer-events:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text-body);font-size:14px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;transition:all var(--transition)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip:hover{border-color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;background:var(--bg)}
+.stat-num{font-size:24px;font-weight:700;color:var(--text);letter-spacing:-.02em}
+.stat-label{font-size:13px;color:var(--text-muted)}
+.live-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);
+  margin-right:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,57,53,.5)}70%{box-shadow:0 0 0 8px rgba(229,57,53,0)}100%{box-shadow:0 0 0 0 rgba(229,57,53,0)}}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+/* সেকশন */
+.section{padding:40px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.section-title{font-size:22px;letter-spacing:-.02em}
+.section-desc{color:var(--text-muted);font-size:14px;margin-top:4px}
+.sort-select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);font-family:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.card{border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);padding:16px;
+  display:flex;flex-direction:column;gap:12px;transition:transform var(--transition),border-color var(--transition)}
+.card:hover{transform:translateY(-2px);border-color:var(--text)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sport-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+  color:var(--text);border:1px solid var(--border);border-radius:999px;padding:4px 10px;background:var(--bg-soft)}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;
+  border-radius:999px;padding:4px 10px;border:1px solid var(--border)}
+.status-live{color:var(--live);border-color:color-mix(in srgb,var(--live) 40%,var(--border))}
+.status-upcoming{color:var(--text-body)} .status-full{color:var(--full)}
+.card-title{font-size:17px;letter-spacing:-.01em;color:var(--text)}
+.card-meta{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--text-body)}
+.meta-row{display:flex;align-items:center;gap:8px}
+.meta-row svg{width:18px;height:18px;flex:none;color:var(--text-muted)}
+.meta-strong{color:var(--text);font-weight:600}
+.progress-block{margin-top:2px}
+.progress-head{display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);margin-bottom:6px}
+.progress-head b{color:var(--text)}
+.progress-track{height:8px;border-radius:999px;background:var(--bg-soft);overflow:hidden;border:1px solid var(--border)}
+.progress-fill{height:100%;background:var(--text);border-radius:999px;transition:width 400ms ease}
+.progress-fill.is-full{background:var(--full)}
+.card-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:10px}
+.organizer{display:flex;align-items:center;gap:8px;min-width:0}
+.avatar{width:32px;height:32px;border-radius:50%;flex:none;background:var(--bg-soft);
+  border:1px solid var(--border);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--text)}
+.org-name{font-size:13px;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.verified{display:inline-flex;color:var(--success)} .verified svg{width:16px;height:16px}
+.fee{font-size:15px;font-weight:700;color:var(--text);white-space:nowrap}
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.card-actions .btn{flex:1}
+.venue-thumb{width:100%;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+
+/* স্কেলেটন/খালি */
+.skeleton{border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:var(--bg)}
+.sk-line{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--bg-soft) 25%,#ECECEE 37%,var(--bg-soft) 63%);
+  background-size:400% 100%;animation:shimmer 1.4s infinite}
+[data-theme="dark"] .sk-line{background:linear-gradient(90deg,#1E1E22 25%,#2A2A2F 37%,#1E1E22 63%);background-size:400% 100%}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.sk-line+.sk-line{margin-top:10px}
+.empty{border:1px dashed var(--border);border-radius:var(--radius);padding:40px 20px;text-align:center;background:var(--bg-soft)}
+.empty-icon{width:56px;height:56px;margin:0 auto 12px;color:var(--text-muted)}
+.empty-title{font-size:18px;color:var(--text);margin-bottom:6px}
+.empty-desc{color:var(--text-muted);font-size:14px;max-width:440px;margin:0 auto 16px}
+.empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* কীভাবে কাজ করে */
+.steps{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{border:1px solid var(--border);border-radius:var(--radius);padding:20px;background:var(--bg)}
+.step-num{width:36px;height:36px;border-radius:10px;background:var(--text);color:var(--bg);
+  display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+.step h3{font-size:16px;margin-bottom:4px} .step p{font-size:14px;color:var(--text-muted)}
+
+/* ট্রাস্ট */
+.trust{background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.trust-grid{grid-template-columns:repeat(4,1fr)}}
+.trust-item{border:1px solid var(--border);border-radius:var(--radius);padding:18px;background:var(--bg)}
+.trust-item svg{width:24px;height:24px;color:var(--text);margin-bottom:10px}
+.trust-item h3{font-size:15px;margin-bottom:4px} .trust-item p{font-size:13px;color:var(--text-muted)}
+.pay-badges{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.pay-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);
+  border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--text);background:var(--bg)}
+.secure-note{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);margin-top:12px}
+
+/* ফুটার */
+.site-footer{border-top:1px solid var(--border);padding:40px 0 24px;margin-top:8px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:720px){.footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.footer-brand p{font-size:14px;color:var(--text-muted);margin-top:10px;max-width:320px}
+.footer-col h4{font-size:14px;margin-bottom:10px;color:var(--text)}
+.footer-col a{display:block;font-size:14px;color:var(--text-muted);padding:4px 0}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);margin-top:28px;padding-top:16px;
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-muted)}
+.credit{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--text);font-size:14px}
+.credit .author{color:var(--credit-green);font-weight:700;letter-spacing:-.01em;
+  text-shadow:0 0 12px color-mix(in srgb,var(--credit-green) 35%,transparent)}
+.credit a.fb{display:inline-flex;width:34px;height:34px;border-radius:10px;border:1px solid var(--border);
+  align-items:center;justify-content:center;transition:background var(--transition),transform var(--transition)}
+.credit a.fb:hover{background:var(--bg-soft);transform:translateY(-1px)}
+.credit a.fb svg{width:18px;height:18px;color:#1877F2}
+
+/* টোস্ট */
+.toast-wrap{position:fixed;left:0;right:0;bottom:20px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:300;pointer-events:none;padding:0 16px}
+.toast{background:var(--text);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;
+  font-weight:500;display:flex;align-items:center;gap:8px;max-width:420px;width:100%;animation:toastIn 240ms ease}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* মোডাল */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:250;padding:16px;overflow:auto}
+.modal-backdrop.open{display:grid}
+.modal{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);
+  max-width:480px;width:100%;padding:20px;animation:modalIn 220ms ease;max-height:92vh;overflow:auto}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-title{font-size:18px}
+.modal-close{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--border);font-size:16px}
+.modal p{font-size:14px;color:var(--text-muted);margin-bottom:16px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:15px}
+.field textarea{min-height:96px;padding:10px 12px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--text);outline:none}
+.field .hint{font-size:12px;color:var(--text-muted);margin-top:4px}
+.field .error{font-size:12px;color:var(--live);margin-top:4px;display:none}
+.field.invalid input,.field.invalid select{border-color:var(--live)}
+.field.invalid .error{display:block}
+.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pay-option{border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;
+  font-weight:600;font-size:14px;color:var(--text);background:var(--bg);transition:all var(--transition)}
+.pay-option[aria-pressed="true"]{border-color:var(--text);background:var(--bg-soft)}
+.google-btn{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);font-weight:700;font-size:15px;
+  display:flex;align-items:center;justify-content:center;gap:10px;transition:background var(--transition)}
+.google-btn:hover{background:var(--bg-soft)}
+.google-btn svg{width:22px;height:22px;flex:none}
+
+/* ভিডিও */
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.video-frame iframe{width:100%;height:100%;border:0}
+.video-empty{padding:48px 20px;text-align:center;border:1px dashed var(--border);border-radius:12px;background:var(--bg-soft)}
+.video-empty svg{width:56px;height:56px;color:var(--text-muted);margin:0 auto 12px}
+.video-empty h4{font-size:18px;color:var(--text);margin-bottom:6px}
+.video-empty p{font-size:14px;color:var(--text-muted)}
+
+/* অ্যাডমিন */
+.admin-shell{max-width:1120px;margin:0 auto;padding:24px 16px}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.admin-title{font-size:24px;letter-spacing:-.02em}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.admin-tab{padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);
+  font-size:14px;font-weight:600;color:var(--text-body)}
+.admin-tab[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.admin-panel{border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:var(--bg);margin-bottom:16px}
+.admin-panel h3{font-size:16px;margin-bottom:12px}
+.admin-table{width:100%;border-collapse:collapse;font-size:14px}
+.admin-table th,.admin-table td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.admin-table th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);font-weight:600}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);
+  font-size:12px;font-weight:600;color:var(--text)}
+.admin-btn.ok{border-color:var(--success);color:var(--success)}
+.admin-btn.no{border-color:var(--live);color:var(--live)}
+.admin-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+@media(min-width:720px){.admin-metrics{grid-template-columns:repeat(4,1fr)}}
+.admin-metric{border:1px solid var(--border);border-radius:var(--radius);padding:14px;background:var(--bg)}
+.admin-metric b{display:block;font-size:22px;color:var(--text)}
+.admin-metric span{font-size:12px;color:var(--text-muted)}
+
+/* ডিটেইল */
+.detail-wrap{max-width:860px;margin:0 auto;padding:24px 16px}
+.detail-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:16px;flex-wrap:wrap}
+.detail-title{font-size:26px;letter-spacing:-.02em}
+.detail-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px;background:var(--bg);margin-bottom:16px}
+.detail-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.detail-row svg{width:20px;height:20px;color:var(--text-muted);flex:none;margin-top:2px}
+.detail-row .label{font-size:12px;color:var(--text-muted)}
+.detail-row .value{font-size:15px;color:var(--text);font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+@media(min-width:640px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.gallery img{width:100%;height:130px;object-fit:cover;border-radius:10px;border:1px solid var(--border);cursor:pointer}
+.photo-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.photo-preview img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+
+/* প্রোফাইল */
+.profile-wrap{max-width:860px;margin:0 auto;padding:24px 16px}
+.profile-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px;background:var(--bg);margin-bottom:16px}
+.profile-head{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.profile-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--border);background:var(--bg-soft)}
+.profile-name{font-size:22px;letter-spacing:-.02em}
+.profile-email{font-size:14px;color:var(--text-muted)}
+.kv{display:grid;grid-template-columns:1fr;gap:8px}
+.kv-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.kv-row:last-child{border-bottom:none}
+.kv-row span:first-child{color:var(--text-muted)}
+.kv-row span:last-child{color:var(--text);font-weight:600}
+
+/* পলিসি পেজ */
+.policy-wrap{max-width:860px;margin:0 auto;padding:32px 16px}
+.policy-wrap h1{font-size:28px;letter-spacing:-.02em;margin-bottom:8px}
+.policy-wrap h2{font-size:19px;margin-top:24px;margin-bottom:8px}
+.policy-wrap p,.policy-wrap li{font-size:15px;color:var(--text-body);margin-bottom:8px}
+.policy-wrap ul{padding-left:20px;margin-bottom:12px}
+.policy-wrap .updated{font-size:13px;color:var(--text-muted);margin-bottom:20px}
+
+/* কুকি ব্যানার */
+.cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:400;
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.cookie-banner p{font-size:13px;color:var(--text-muted);margin:0;flex:1 1 260px}
+.cookie-banner .btn{min-height:40px;padding:0 14px;font-size:13px}
+
+/* বিজ্ঞাপন স্লট */
+.ad-slot{border:1px dashed var(--border);border-radius:12px;padding:16px;text-align:center;
+  color:var(--text-muted);font-size:13px;background:var(--bg-soft);margin:16px 0}
+</style>
+</head>
+<body>
+
+<!-- ================= হেডার ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#/" class="brand" aria-label="MatherDak হোম">
+      <img class="brand-logo" src="https://i.ibb.co.com/274shhSg/image-68f00ac8.jpg" alt="MatherDak লোগো" />
+      <span class="brand-name">MatherDak</span>
+    </a>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm hide-mobile" href="#/post">টুর্নামেন্ট পোস্ট</a>
+      <button class="icon-btn" id="themeBtn" aria-label="ডার্ক মোড টগল">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="btn btn-ghost btn-sm" id="loginBtn">লগইন</button>
+      <button class="btn btn-primary btn-sm" id="registerBtn">রেজিস্টার</button>
+      <button class="profile-btn hide" id="profileBtn" aria-label="প্রোফাইল">
+        <img id="profileImg" src="" alt="প্রোফাইল" />
+        <span class="initial hide" id="profileInitial">U</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<!-- ================= ফুটার ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#/" class="brand">
+          <img class="brand-logo" src="https://i.ibb.co.com/274shhSg/image-68f00ac8.jpg" alt="MatherDak লোগো" />
+          <span class="brand-name">MatherDak</span>
+        </a>
+        <p>বাংলাদেশের সব জেলার লাইভ স্পোর্টস টুর্নামেন্ট খুঁজুন, জয়েন করুন, নিরাপদে পেমেন্ট করুন।</p>
+      </div>
+      <div class="footer-col">
+        <h4>প্ল্যাটফর্ম</h4>
+        <a href="#/">টুরনামেন্ট</a>
+        <a href="#/post">টুর্নামেন্ট পোস্ট</a>
+        <a href="#/profile">আমার প্রোফাইল</a>
+        <a href="#/admin">অ্যাডমিন প্যানেল</a>
+      </div>
+      <div class="footer-col">
+        <h4>সাপোর্ট</h4>
+        <a href="#/contact">যোগাযোগ</a>
+        <a href="#/about">আমাদের সম্পর্কে</a>
+        <a href="#/refund">রিফান্ড পলিসি</a>
+        <a href="#/disclaimer">ডিসক্লেইমার</a>
+      </div>
+      <div class="footer-col">
+        <h4>লিগ্যাল</h4>
+        <a href="#/privacy">প্রাইভেসি পলিসি</a>
+        <a href="#/terms">টার্মস অফ সার্ভিস</a>
+        <a href="#/cookies">কুকি পলিসি</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ২০২৫ MatherDak। সর্বস্বত্ব সংরক্ষিত।</span>
+      <span class="credit">Website Designed &amp; Created by
+        <span class="author">Likhun</span>
+        <a class="fb" href="https://www.facebook.com/li.kh.un.675769" target="_blank" rel="noopener" aria-label="Likhun-এর ফেসবুক প্রোফাইল">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+        </a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div id="cookieRoot"></div>
+
+<!-- ================= Firebase ================= -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc,
+  doc, query, where, serverTimestamp, getDoc, setDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getStorage, ref as storageRef, uploadBytes, getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDT5-v8tLdMxdz-hDTYe-yhpcsmucM2kNY",
+  authDomain: "matherdak-fbd5e.firebaseapp.com",
+  projectId: "matherdak-fbd5e",
+  storageBucket: "matherdak-fbd5e.firebasestorage.app",
+  messagingSenderId: "182328697507",
+  appId: "1:182328697507:web:7f12c21713ff2791845516"
+};
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+const auth = getAuth(fbApp);
+const storage = getStorage(fbApp);
+
+/* ============================================================
+   ০. কনফিগ
+   ============================================================ */
+const APP = {
+  name: "MatherDak",
+  adminEmail: "admin@matherdak.example",
+  adminPassword: "admin1234",
+  supportEmail: "support@matherdak.com",
+  supportPhone: "০১XXXXXXXXX",
+  fbPage: "https://www.facebook.com/li.kh.un.675769"
+};
+
+/* ============================================================
+   ১. বাংলাদেশের ৬৪ জেলা
+   ============================================================ */
+const DISTRICTS = [
+  ["ঢাকা",23.8103,90.4125],["চট্টগ্রাম",22.3569,91.7832],["খুলনা",22.8456,89.5403],
+  ["রাজশাহী",24.3745,88.6042],["সিলেট",24.8949,91.8687],["বরিশাল",22.7010,90.3535],
+  ["রংপুর",25.7439,89.2752],["ময়মনসিংহ",24.7471,90.4203],["কুমিল্লা",23.4607,91.1809],
+  ["নারায়ণগঞ্জ",23.6238,90.5000],["গাজীপুর",23.9999,90.4203],["নরসিংদী",23.9230,90.7200],
+  ["মুন্সিগঞ্জ",23.5422,90.5305],["মানিকগঞ্জ",23.8617,90.0003],["টাঙ্গাইল",24.2513,89.9167],
+  ["কিশোরগঞ্জ",24.4449,90.7766],["ফরিদপুর",23.6070,89.8429],["গোপালগঞ্জ",23.0051,89.8266],
+  ["মাদারীপুর",23.1641,90.1897],["শরীয়তপুর",23.2423,90.4348],["রাজবাড়ী",23.7574,89.6445],
+  ["ব্রাহ্মণবাড়িয়া",23.9571,91.1119],["চাঁদপুর",23.2333,90.6712],["লক্ষ্মীপুর",22.9447,90.8282],
+  ["নোয়াখালী",22.8697,91.0994],["ফেনী",23.0159,91.3976],["খাগড়াছড়ি",23.1193,91.9847],
+  ["রাঙ্গামাটি",22.6533,92.1735],["বান্দরবান",22.1953,92.2184],["কক্সবাজার",21.4272,92.0058],
+  ["বগুড়া",24.8465,89.3773],["জয়পুরহাট",25.0947,89.0227],["নওগাঁ",24.7936,88.9318],
+  ["নাটোর",24.4206,89.0003],["সিরাজগঞ্জ",24.4534,89.7007],["পাবনা",24.0064,89.2372],
+  ["চাঁপাইনবাবগঞ্জ",24.5965,88.2775],["দিনাজপুর",25.6217,88.6354],["ঠাকুরগাঁও",26.0337,88.4617],
+  ["পঞ্চগড়",26.3411,88.5542],["নীলফামারী",25.9310,88.8560],["লালমনিরহাট",25.9923,89.2847],
+  ["কুড়িগ্রাম",25.8072,89.6295],["গাইবান্ধা",25.3288,89.5286],["শেরপুর",25.0205,90.0153],
+  ["জামালপুর",24.9375,89.9372],["নেত্রকোণা",24.8103,90.7279],["হবিগঞ্জ",24.3745,91.4155],
+  ["মৌলভীবাজার",24.4829,91.7774],["সুনামগঞ্জ",24.6810,91.3960],["যশোর",23.1664,89.2081],
+  ["ঝিনাইদহ",23.5448,89.1539],["মাগুরা",23.4873,89.4198],["নড়াইল",23.1725,89.5127],
+  ["বাগেরহাট",22.6516,89.7859],["সাতক্ষীরা",22.7185,89.0705],["কুষ্টিয়া",23.9013,89.1206],
+  ["চুয়াডাঙ্গা",23.6400,88.8418],["মেহেরপুর",23.7622,88.6318],["পিরোজপুর",22.5841,89.9720],
+  ["ঝালকাঠি",22.6406,90.1987],["পটুয়াখালী",22.3596,90.3298],["ভোলা",22.6859,90.6482],
+  ["বরগুনা",22.1596,90.1266]
+];
+const UNIQUE_DISTRICTS = [...new Map(DISTRICTS.map(d=>[d[0],d])).values()]
+  .sort((a,b)=>a[0].localeCompare(b[0],"bn"));
+
+const SPORT_LABEL = { badminton:"ব্যাডমিন্টন", cricket:"ক্রিকেট", football:"ফুটবল" };
+const SPORT_ICON  = { badminton:"🏸", cricket:"🏏", football:"⚽" };
+
+/* ============================================================
+   ২. স্টোরেজ (localStorage ফলব্যাক)
+   ============================================================ */
+const DB = {
+  KEY_T:"md_tournaments_v2", KEY_U:"md_users_v2", KEY_S:"md_session_v2",
+  KEY_P:"md_payments_v2", KEY_C:"md_cookie_consent",
+  load(k,f){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):f; }catch(_){return f} },
+  save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} }
+};
+
+/* ============================================================
+   ৩. স্টেট
+   ============================================================ */
+const state = {
+  tournaments: DB.load(DB.KEY_T, []),
+  users: DB.load(DB.KEY_U, []),
+  payments: DB.load(DB.KEY_P, []),
+  session: DB.load(DB.KEY_S, null),
+  userLoc: null, district: null,
+  sport: "all", query: "", sort: "distance",
+  loading: true, fbReady: false
+};
+
+/* ============================================================
+   ৪. ইউটিলিটি
+   ============================================================ */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+function getDistanceKm(lat1,lon1,lat2,lon2){const R=6371;const dLat=(lat2-lat1)*Math.PI/180;const dLon=(lon2-lon1)*Math.PI/180;const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
+function formatBdt(n){ return "৳" + Number(n||0).toLocaleString("bn-BD"); }
+function formatDistance(km){ if(km==null) return ""; if(km<1) return ` · ${Math.round(km*1000)} মিটার`; return ` · ${km.toFixed(1)} কিমি`; }
+function countdownText(ts){ const d=ts-Date.now(); if(d<=0) return "এখন চলছে"; const h=Math.floor(d/3600000); if(h<1) return `শুরু হবে ${Math.max(1,Math.round(d/60000))} মিনিট পর`; if(h<24) return `শুরু হবে ${h} ঘণ্টা পর`; return `শুরু হবে ${Math.floor(h/24)} দিন পর`; }
+function timeLabel(ts){ if(!ts) return "—"; return new Date(ts).toLocaleString("bn-BD",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); }
+function escapeHtml(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function uid(p="id"){ return p+"_"+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4); }
+function isBangladeshPhone(p){ return /^01[3-9]\d{8}$/.test(p); }
+function toast(msg, ms=2600){
+  const wrap=$("#toastWrap"); const el=document.createElement("div"); el.className="toast"; el.textContent=msg;
+  wrap.appendChild(el); setTimeout(()=>{el.style.opacity="0";el.style.transform="translateY(8px)";},ms-240);
+  setTimeout(()=>el.remove(),ms);
+}
+function openModal(html){ $("#modalBox").innerHTML = html; $("#modalBackdrop").classList.add("open"); }
+function closeModal(){ $("#modalBackdrop").classList.remove("open"); $("#modalBox").innerHTML=""; }
+$("#modalBackdrop").addEventListener("click", e=>{ if(e.target.id==="modalBackdrop") closeModal(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+/* গুগল লোগোর রঙিন SVG */
+const GOOGLE_LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+
+/* ============================================================
+   ৫. সিড ডেটা (Firestore খালি থাকলে)
+   ============================================================ */
+function seedIfEmpty(){
+  if (state.tournaments.length) return;
+  const now = Date.now();
+  state.tournaments = [
+    { id:"t1", title:"ঢাকা ব্যাডমিন্টন ওপেন", sport:"badminton", district:"ঢাকা",
+      venue:"মিরপুর ইনডোর স্টেডিয়াম", lat:23.8069, lng:90.3687,
+      start:now+3*3600000, reportingTime:now+2*3600000, fee:500, max:32, joined:12,
+      organizer:"Dhaka Sports Club", organizerPhone:"01711000001", organizerBkash:"01711000001",
+      verified:true, rating:4.7, status:"live", approval:"approved",
+      videoUrl:"", description:"ঢাকার সবচেয়ে বড় ব্যাডমিন্টন টুর্নামেন্ট।",
+      photos:["https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800","https://images.unsplash.com/photo-1613918431703-aa50889e3be9?w=800"] },
+    { id:"t2", title:"গুলশান ক্রিকেট টি-১০", sport:"cricket", district:"ঢাকা",
+      venue:"গুলশান সোসাইটি মাঠ", lat:23.7925, lng:90.4078,
+      start:now+26*3600000, reportingTime:now+24*3600000, fee:800, max:44, joined:44,
+      organizer:"Gulshan Cricket Academy", organizerPhone:"01711000002", organizerBkash:"01711000002",
+      verified:true, rating:4.5, status:"upcoming", approval:"approved",
+      videoUrl:"", description:"টি-১০ ক্রিকেট, ৪৪ দল।",
+      photos:["https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800"] },
+    { id:"t3", title:"ধানমন্ডি ফুটবল লিগ", sport:"football", district:"ঢাকা",
+      venue:"ধানমন্ডি মাঠ", lat:23.7461, lng:90.3742,
+      start:now+8*3600000, reportingTime:now+7*3600000, fee:1000, max:22, joined:9,
+      organizer:"Dhanmondi FC", organizerPhone:"01711000003", organizerBkash:"01711000003",
+      verified:false, rating:4.2, status:"upcoming", approval:"approved",
+      videoUrl:"", description:"৭-এ-সাইড ফুটবল লিগ।",
+      photos:["https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?w=800"] },
+    { id:"t4", title:"উত্তরা নাইট ব্যাডমিন্টন", sport:"badminton", district:"ঢাকা",
+      venue:"উত্তরা স্পোর্টস কমপ্লেক্স", lat:23.8759, lng:90.3795,
+      start:now+50*3600000, reportingTime:now+48*3600000, fee:400, max:16, joined:4,
+      organizer:"Uttara Badminton Hub", organizerPhone:"01711000004", organizerBkash:"01711000004",
+      verified:true, rating:4.8, status:"upcoming", approval:"approved",
+      videoUrl:"https://www.youtube.com/embed/ysz5S6PUM-U", description:"নাইট ব্যাডমিন্টন টুর্নামেন্ট।",
+      photos:["https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800"] },
+    { id:"t5", title:"মিরপুর ক্রিকেট চ্যালেঞ্জ", sport:"cricket", district:"ঢাকা",
+      venue:"শেরে বাংলা ক্রিকেট গ্রাউন্ড", lat:23.8103, lng:90.3667,
+      start:now+2*3600000, reportingTime:now+1*3600000, fee:600, max:30, joined:27,
+      organizer:"Mirpur Cricket Club", organizerPhone:"01711000005", organizerBkash:"01711000005",
+      verified:true, rating:4.6, status:"live", approval:"approved",
+      videoUrl:"", description:"মিরপুরের চ্যালেঞ্জ কাপ।",
+      photos:["https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800"] },
+    { id:"t6", title:"চট্টগ্রাম ফুটবল ফেস্ট", sport:"football", district:"চট্টগ্রাম",
+      venue:"চট্টগ্রাম এমএ আজিজ স্টেডিয়াম", lat:22.3569, lng:91.7832,
+      start:now+72*3600000, reportingTime:now+70*3600000, fee:1200, max:20, joined:20,
+      organizer:"Chattogram United", organizerPhone:"01711000006", organizerBkash:"01711000006",
+      verified:false, rating:4.1, status:"upcoming", approval:"approved",
+      videoUrl:"", description:"চট্টগ্রামের ফুটবল উৎসব।",
+      photos:["https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?w=800"] }
+  ];
+  DB.save(DB.KEY_T, state.tournaments);
+}
+
+/* ============================================================
+   ৬. হেডার — প্রোফাইল আইকন
+   ============================================================ */
+function renderHeader(){
+  const s = state.session;
+  const pBtn = $("#profileBtn"), lBtn = $("#loginBtn"), rBtn = $("#registerBtn");
+  if (s){
+    pBtn.classList.remove("hide"); lBtn.classList.add("hide"); rBtn.classList.add("hide");
+    const img = $("#profileImg"), init = $("#profileInitial");
+    if (s.avatar){
+      img.src = s.avatar; img.classList.remove("hide"); init.classList.add("hide");
+    } else {
+      img.classList.add("hide"); init.classList.remove("hide");
+      init.textContent = (s.name||"U").trim().slice(0,1).toUpperCase();
+    }
+  } else {
+    pBtn.classList.add("hide"); lBtn.classList.remove("hide"); rBtn.classList.remove("hide");
+  }
+}
+$("#profileBtn").addEventListener("click", () => navigate("#/profile"));
+$("#loginBtn").addEventListener("click", googleLogin);
+$("#registerBtn").addEventListener("click", googleLogin);
+
+/* ============================================================
+   ৭. গুগল লগইন (রিয়েল Firebase Auth)
+   ============================================================ */
+async function googleLogin(){
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    const cred = await signInWithPopup(auth, provider);
+    const u = cred.user;
+    const baseUser = {
+      uid: u.uid,
+      name: u.displayName || "ব্যবহারকারী",
+      email: u.email || "",
+      avatar: u.photoURL || "",
+      isAdmin: (u.email === APP.adminEmail)
+    };
+    /* ফোন আগে থেকে আছে কি না চেক করুন (Firestore → localStorage) */
+    let existing = state.users.find(x => x.uid === u.uid || (x.email && x.email === u.email));
+    if (!existing){
+      const ref = doc(db, "users", u.uid);
+      const snap = await getDoc(ref).catch(()=>null);
+      if (snap && snap.exists()) existing = { ...snap.data(), uid:u.uid };
+    }
+    if (existing && existing.phone){
+      state.session = { ...baseUser, phone: existing.phone, id: u.uid };
+      DB.save(DB.KEY_S, state.session);
+      renderHeader(); toast("✅ লগইন সফল"); closeModal(); render();
+    } else {
+      openPhoneCompletionModal(baseUser);
+    }
+  } catch (err){
+    console.warn("Google login:", err);
+    /* ফলব্যাক: ডেমো লগইন (Firebase Auth কনফিগ না থাকলে) */
+    const demo = { name:"গুগল ব্যবহারকারী", email:"user"+Math.floor(Math.random()*9999)+"@gmail.com",
+      avatar:"", isAdmin:false, uid:uid("demo") };
+    openPhoneCompletionModal(demo);
+  }
+}
+
+/* ফোন কমপ্লিশন + ডুপ্লিকেট চেক */
+function openPhoneCompletionModal(baseUser){
+  openModal(`
+    <div class="modal-head">
+      <h3 class="modal-title">মোবাইল নম্বর যুক্ত করুন</h3>
+      <button class="modal-close" data-close>✕</button>
+    </div>
+    <p>MatherDak-এ রেজিস্ট্রেশন সম্পূর্ণ করতে আপনার বৈধ বাংলাদেশি মোবাইল নম্বর দিন। প্রতিটি নম্বর শুধু একবারই ব্যবহার করা যাবে।</p>
+    <div class="field" id="fPhone">
+      <label for="gPhone">মোবাইল নম্বর</label>
+      <input id="gPhone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" maxlength="11" />
+      <div class="hint">উদাহরণ: 01712345678 — ১১ ডিজিট, 01 দিয়ে শুরু</div>
+      <div class="error" id="gPhoneErr">সঠিক মোবাইল নম্বর দিন</div>
+    </div>
+    <button class="btn btn-primary" style="width:100%" id="gPhoneSubmit">সম্পন্ন করুন</button>
+  `);
+  $$("[data-close]").forEach(b=>b.addEventListener("click", closeModal));
+  $("#gPhoneSubmit").addEventListener("click", async () => {
+    const phone = $("#gPhone").value.trim();
+    const f = $("#fPhone"); f.classList.remove("invalid");
+    if (!isBangladeshPhone(phone)){
+      f.classList.add("invalid"); $("#gPhoneErr").textContent="সঠিক ১১ ডিজিটের বাংলাদেশি নম্বর দিন"; return;
+    }
+    /* ডুপ্লিকেট চেক — local + Firestore */
+    if (state.users.some(u => u.phone === phone)){
+      f.classList.add("invalid"); $("#gPhoneErr").textContent="এই নম্বর দিয়ে আগেই রেজিস্ট্রেশন করা হয়েছে"; return;
+    }
+    try {
+      const qref = query(collection(db,"users"), where("phone","==",phone));
+      const snap = await new Promise((res)=>{ const un = onSnapshot(qref, s=>{un(); res(s);}, ()=>res(null)); });
+      if (snap && !snap.empty){
+        f.classList.add("invalid"); $("#gPhoneErr").textContent="এই নম্বর দিয়ে আগেই রেজিস্ট্রেশন করা হয়েছে"; return;
+      }
+    } catch(_){}
+
+    const user = { ...baseUser, phone, id: baseUser.uid || uid("u") };
+    state.users.push(user);
+    DB.save(DB.KEY_U, state.users);
+    state.session = user;
+    DB.save(DB.KEY_S, user);
+    /* Firestore-এ সেভ (ব্যর্থ হলেও সমস্যা নেই) */
+    try {
+      await setDoc(doc(db,"users", user.id), {
+        uid: user.id, name: user.name, email: user.email, phone: user.phone,
+        avatar: user.avatar, isAdmin: !!user.isAdmin, createdAt: serverTimestamp()
+      }, { merge:true });
+    } catch(_){}
+    closeModal(); toast("✅ রেজিস্ট্রেশন সম্পন্ন হয়েছে!"); renderHeader(); render();
+  });
+}
+
+/* ============================================================
+   ৮. হোম
+   ============================================================ */
+function renderHome(){
+  $("#app").innerHTML = `
+    <section class="hero container">
+      <h1 class="hero-tagline">আপনার জেলার লাইভ স্পোর্টস টুর্নামেন্ট, এক জায়গায়</h1>
+      <p class="hero-sub">ব্যাডমিন্টন, ক্রিকেট, ফুটবল — আপনার জেলায় কোন টুর্নামেন্ট চলছে, কতজন জয়েন করেছে, কত ফি — সব দেখুন, সরাসরি জয়েন করুন।</p>
+
+      <div class="location-bar" role="region" aria-label="জেলা নির্বাচন">
+        <div class="location-row">
+          <div class="location-status" id="locationStatus">
+            <svg class="loc-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="locationText">জেলা নির্বাচন করুন — আপনার জেলার টুরনামেন্ট দেখুন</span>
+          </div>
+          <button class="btn btn-primary" id="locateBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            অবস্থান দিন
+          </button>
+          <div class="district-picker" id="districtPicker">
+            <button class="district-btn" id="districtBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span id="districtBtnText">জেলা নির্বাচন করুন</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="district-panel" id="districtPanel" role="listbox">
+              <input class="district-search" id="districtSearch" type="search" placeholder="জেলা খুঁজুন…" aria-label="জেলা সার্চ" />
+              <div class="district-list" id="districtList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input class="search-input" id="searchInput" type="search" placeholder="টুর্নামেন্ট, স্পোর্ট বা মাঠ দিয়ে খুঁজুন…" aria-label="টুরনামেন্ট সার্চ" />
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </div>
+
+      <div class="chips" role="tablist" aria-label="স্পোর্ট ফিল্টার">
+        <button class="chip" data-sport="all" aria-pressed="true">সব</button>
+        <button class="chip" data-sport="badminton" aria-pressed="false">🏸 ব্যাডমিন্টন</button>
+        <button class="chip" data-sport="cricket" aria-pressed="false">🏏 ক্রিকেট</button>
+        <button class="chip" data-sport="football" aria-pressed="false">⚽ ফুটবল</button>
+      </div>
+
+      <div class="stats" aria-label="লাইভ পরিসংখ্যান">
+        <div class="stat"><div class="stat-num"><span class="live-pulse"></span><span id="statLive">0</span></div><div class="stat-label">এখন লাইভ টুর্নামেন্ট</div></div>
+        <div class="stat"><div class="stat-num" id="statPlayers">0</div><div class="stat-label">মোট প্লেয়ার</div></div>
+        <div class="stat"><div class="stat-num" id="statUpcoming">0</div><div class="stat-label">আসন্ন টুরনামেন্ট</div></div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#tournaments" class="btn btn-primary">টুরনামেন্ট খুঁজুন</a>
+        <a href="#/post" class="btn btn-ghost">টুর্নামেন্ট পোস্ট করুন</a>
+      </div>
+    </section>
+
+    <div class="container"><div class="ad-slot">বিজ্ঞাপন স্লট — AdSense অনুমোদনের পর এখানে বিজ্ঞাপন দেখাবে</div></div>
+
+    <section class="section container" id="tournaments">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">আপনার জেলার টুরনামেন্ট</h2>
+          <p class="section-desc" id="resultCount">লোড হচ্ছে…</p>
+        </div>
+        <select class="sort-select" id="sortSelect" aria-label="সাজান">
+          <option value="distance">দূরত্ব অনুযায়ী</option>
+          <option value="time">সময় অনুযায়ী</option>
+          <option value="fee">ফি অনুযায়ী</option>
+        </select>
+      </div>
+      <div class="grid" id="cardGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section container" id="how">
+      <div class="section-head"><div><h2 class="section-title">কীভাবে কাজ করে</h2><p class="section-desc">মাত্র ৩ ধাপে টুরনামেন্টে জয়েন করুন</p></div></div>
+      <div class="steps">
+        <div class="step"><div class="step-num">১</div><h3>জেলা নির্বাচন করুন</h3><p>জেলা বেছে নিন বা অবস্থান দিন — আপনার জেলার লাইভ টুরনামেন্ট দেখুন।</p></div>
+        <div class="step"><div class="step-num">২</div><h3>টুরনামেন্ট বেছে নিন</h3><p>মাঠ, সময়, সিট, ফি ও অর্গানাইজারের তথ্য দেখে সিদ্ধান্ত নিন।</p></div>
+        <div class="step"><div class="step-num">৩</div><h3>পেমেন্ট করে জয়েন করুন</h3><p>বিকাশ বা নগদে পেমেন্ট করুন — সাথে সাথেই কনফার্মেশন ও রিসিট।</p></div>
+      </div>
+    </section>
+
+    <section class="section trust">
+      <div class="container">
+        <div class="section-head"><div><h2 class="section-title">কেন আমাদের বিশ্বাস করবেন</h2><p class="section-desc">নিরাপদ, স্বচ্ছ ও যাচাইকৃত প্ল্যাটফর্ম</p></div></div>
+        <div class="trust-grid">
+          <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><h3>ভেরিফাইড অর্গানাইজার</h3><p>NID ও সংস্থার তথ্য যাচাই করা অর্গানাইজাররাই টুরনামেন্ট পোস্ট করতে পারেন।</p></div>
+          <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><h3>সিকিউর পেমেন্ট</h3><p>বিকাশ ও নগদের মাধ্যমে নিরাপদ লেনদেন, প্রতিটি পেমেন্টের রিসিট।</p></div>
+          <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg><h3>রিফান্ড পলিসি</h3><p>টুরনামেন্ট বাতিল হলে নির্দিষ্ট সময়ের মধ্যে ফুল রিফান্ড।</p></div>
+          <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h3>২৪/৭ সাপোর্ট</h3><p>যেকোনো সমস্যায় হেল্পলাইন ও ইমেইলে দ্রুত সহায়তা।</p></div>
+        </div>
+        <div class="pay-badges"><span class="pay-badge">bKash</span><span class="pay-badge">Nagad</span><span class="pay-badge">🔒 SSL সুরক্ষিত</span></div>
+        <p class="secure-note">🔒 প্রতিটি লেনদেন এনক্রিপ্টেড — আপনার পেমেন্ট তথ্য কখনো শেয়ার করা হয় না।</p>
+      </div>
+    </section>
+  `;
+  bindHomeEvents();
+  renderStats();
+  renderSkeletons();
+  setTimeout(() => { state.loading = false; render(); }, 500);
+}
+
+function renderSkeletons(n=6){
+  const grid=$("#cardGrid"); if(!grid) return;
+  grid.innerHTML = Array.from({length:n}).map(()=>`
+    <div class="skeleton" aria-hidden="true">
+      <div class="sk-line" style="width:40%"></div>
+      <div class="sk-line" style="width:80%;height:20px;margin-top:14px"></div>
+      <div class="sk-line" style="width:60%"></div>
+      <div class="sk-line" style="width:90%;margin-top:14px"></div>
+      <div class="sk-line" style="width:70%"></div>
+    </div>`).join("");
+}
+
+function renderStats(){
+  const live = state.tournaments.filter(t=>t.status==="live" && t.approval==="approved").length;
+  const upc = state.tournaments.filter(t=>t.status==="upcoming" && t.approval==="approved").length;
+  const players = state.tournaments.reduce((s,t)=>s+(t.joined||0),0);
+  const a=$("#statLive"), b=$("#statUpcoming"), c=$("#statPlayers");
+  if(a) a.textContent=live; if(b) b.textContent=upc;
+  if(c) c.textContent=players.toLocaleString("bn-BD")+"+";
+}
+
+function getFiltered(){
+  const q = state.query.trim().toLowerCase();
+  let list = state.tournaments
+    .filter(t => t.approval === "approved" || !("approval" in t))
+    .map(t => {
+      let distance = null;
+      if (state.userLoc) distance = getDistanceKm(state.userLoc.lat, state.userLoc.lng, t.lat||23.81, t.lng||90.41);
+      return { ...t, distance };
+    });
+  if (state.district) list = list.filter(t => t.district === state.district);
+  if (state.sport !== "all") list = list.filter(t => t.sport === state.sport);
+  if (q){
+    list = list.filter(t =>
+      (t.title||"").toLowerCase().includes(q) ||
+      (t.venue||"").toLowerCase().includes(q) ||
+      (t.organizer||"").toLowerCase().includes(q) ||
+      (t.district||"").toLowerCase().includes(q) ||
+      SPORT_LABEL[t.sport].toLowerCase().includes(q)
+    );
+  }
+  if (state.sort==="distance") list.sort((a,b)=>(a.distance??9999)-(b.distance??9999));
+  else if (state.sort==="time") list.sort((a,b)=>(a.start||0)-(b.start||0));
+  else if (state.sort==="fee") list.sort((a,b)=>(a.fee||0)-(b.fee||0));
+  return list;
+}
+
+function statusPill(t){
+  if (t.status==="live") return `<span class="status-pill status-live"><span class="live-pulse"></span>এখন চলছে</span>`;
+  if ((t.joined||0) >= t.max) return `<span class="status-pill status-full">সিট ফুল</span>`;
+  return `<span class="status-pill status-upcoming">আসন্ন</span>`;
+}
+
+function renderCard(t){
+  const pct = Math.min(100, Math.round(((t.joined||0)/t.max)*100));
+  const isFull = (t.joined||0) >= t.max;
+  const photo = (t.photos && t.photos.length) ? t.photos[0] : "";
+  let actionBtn;
+  if (t.status === "live"){
+    actionBtn = `<button class="btn btn-primary btn-sm join-btn" data-id="${t.id}">লাইভ দেখুন</button>`;
+  } else if (isFull){
+    actionBtn = `<button class="btn btn-primary btn-sm" disabled style="opacity:.55;cursor:not-allowed">সিট ফুল</button>`;
+  } else {
+    actionBtn = `<button class="btn btn-primary btn-sm join-btn" data-id="${t.id}">জয়েন করুন</button>`;
+  }
+  return `
+    <article class="card" data-id="${t.id}">
+      ${photo ? `<img class="venue-thumb" src="${escapeHtml(photo)}" alt="${escapeHtml(t.venue)} মাঠের ছবি" loading="lazy" />` : ""}
+      <div class="card-top">
+        <span class="sport-badge">${SPORT_ICON[t.sport]} ${SPORT_LABEL[t.sport]}</span>
+        ${statusPill(t)}
+      </div>
+      <h3 class="card-title">${escapeHtml(t.title)}</h3>
+      <div class="card-meta">
+        <div class="meta-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span><span class="meta-strong">${escapeHtml(t.venue)}</span>${t.district?" · "+escapeHtml(t.district):""}${formatDistance(t.distance)}</span>
+        </div>
+        <div class="meta-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>${timeLabel(t.start)} · <span class="meta-strong">${countdownText(t.start)}</span></span>
+        </div>
+        ${t.reportingTime ? `<div class="meta-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+          <span>রিপোর্টিং: <span class="meta-strong">${timeLabel(t.reportingTime)}</span></span>
+        </div>` : ""}
+      </div>
+      <div class="progress-block">
+        <div class="progress-head"><span>সিট স্ট্যাটাস</span><span><b>${t.joined||0}/${t.max}</b> পূর্ণ</span></div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${t.max}" aria-valuenow="${t.joined||0}">
+          <div class="progress-fill ${isFull?"is-full":""}" style="width:${pct}%"></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="organizer">
+          <span class="avatar">${escapeHtml((t.organizer||"?").slice(0,1))}</span>
+          <span class="org-name">${escapeHtml(t.organizer)}</span>
+          ${t.verified?`<span class="verified" title="ভেরিফাইড"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.4 3.4-.4.6 3.4L21 9l-1.6 3L21 15l-2.6 1.6-.6 3.4-3.4-.4L12 22l-2.4-2.4-3.4.4-.6-3.4L3 15l1.6-3L3 9l2.6-1.6.6-3.4 3.4.4z"/><path d="M9.5 12.5l2 2 3.5-4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:""}
+          <span style="font-size:12px;color:var(--text-muted)">★ ${t.rating||"নতুন"}</span>
+        </div>
+        <span class="fee">${formatBdt(t.fee)}</span>
+      </div>
+      <div class="card-actions">
+        ${actionBtn}
+        <a class="btn btn-ghost btn-sm" href="#/tournament/${t.id}">বিস্তারিত</a>
+      </div>
+    </article>
+  `;
+}
+
+function renderEmpty(title, desc){
+  const grid=$("#cardGrid"); if(!grid) return;
+  grid.innerHTML = `
+    <div class="empty" style="grid-column:1/-1">
+      <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <h3 class="empty-title">${escapeHtml(title)}</h3>
+      <p class="empty-desc">${escapeHtml(desc)}</p>
+      <div class="empty-actions">
+        <button class="btn btn-primary" id="emptyLocBtn">অবস্থান দিন</button>
+        <button class="btn btn-ghost" id="emptyResetBtn">ফিল্টার রিসেট</button>
+      </div>
+    </div>`;
+  $("#emptyLocBtn")?.addEventListener("click", requestLocation);
+  $("#emptyResetBtn")?.addEventListener("click", () => {
+    state.sport="all"; state.query=""; state.district=null; state.sort="distance";
+    $("#searchInput").value="";
+    $("#districtBtnText").textContent="জেলা নির্বাচন করুন";
+    $$(".chip").forEach(c=>c.setAttribute("aria-pressed", c.dataset.sport==="all"));
+    $("#sortSelect").value="distance";
+    render();
+  });
+}
+
+function render(){
+  renderStats();
+  if (!state.loading){
+    const list = getFiltered();
+    const rc = $("#resultCount");
+    if (rc) rc.textContent = list.length ? `${list.length}টি টুরনামেন্ট পাওয়া গেছে` : "কোনো টুরনামেন্ট পাওয়া যায়নি";
+    if (!list.length){
+      renderEmpty("কোনো টুরনামেন্ট পাওয়া যায়নি", "জেলা পরিবর্তন করুন, ফিল্টার রিসেট করুন, অথবা নতুন টুরনামেন্ট পোস্ট করুন।");
+      return;
+    }
+    $("#cardGrid").innerHTML = list.map(renderCard).join("");
+    $$(".join-btn").forEach(btn => btn.addEventListener("click", () => onJoinClick(btn.dataset.id)));
+  }
+}
+
+/* ============================================================
+   ৯. জয়েন / লাইভ
+   ============================================================ */
+function onJoinClick(id){
+  const t = state.tournaments.find(x=>x.id===id); if (!t) return;
+  if (t.status === "live"){ openLiveModal(t); return; }
+  openJoinModal(t);
+}
+function openLiveModal(t){
+  if (!t.videoUrl){
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">${escapeHtml(t.title)}</h3>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="video-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <h4>দুঃখিত, এই মুহূর্তে কোনো ভিডিও লাইভ হচ্ছে না</h4>
+        <p>অর্গানাইজার এখনো লাইভ স্ট্রিম শুরু করেননি। কিছুক্ষণ পর আবার চেষ্টা করুন — অথবা টুর্নামেন্টের বিস্তারিত দেখুন।</p>
+        <div class="mt16"><a class="btn btn-primary btn-sm" href="#/tournament/${t.id}" data-close>বিস্তারিত দেখুন</a></div>
+      </div>
+    `);
+  } else {
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">🔴 ${escapeHtml(t.title)} — লাইভ</h3>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="video-frame">
+        <iframe src="${escapeHtml(t.videoUrl)}" title="লাইভ ভিডিও" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="mt8" style="font-size:13px;color:var(--text-muted)">ভিডিও না চললে রিফ্রেশ করুন — এটি অর্গানাইজারের সরাসরি স্ট্রিম।</p>
+    `);
+  }
+  $$("[data-close]").forEach(b=>b.addEventListener("click", closeModal));
+}
+
+function openJoinModal(t){
+  if (!state.session){
+    openModal(`
+      <div class="modal-head">
+        <h3 class="modal-title">জয়েন করতে লগইন করুন</h3>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <p>টুরনামেন্টে জয়েন করতে প্রথমে গুগল দিয়ে লগইন/রেজিস্ট্রেশন করুন।</p>
+      <button class="google-btn" id="googleJoinBtn">${GOOGLE_LOGO} গুগল দিয়ে লগইন / সাইন আপ করুন</button>
+    `);
+    $$("[data-close]").forEach(b=>b.addEventListener("click", closeModal));
+    $("#googleJoinBtn").addEventListener("click", async () => {
+      await googleLogin();
+      setTimeout(() => { if (state.session) openJoinModal(t); }, 400);
+    });
+    return;
+  }
+  const u = state.session;
+  openModal(`
+    <div class="modal-head">
+      <h3 class="modal-title">${escapeHtml(t.title)} — জয়েন করুন</h3>
+      <button class="modal-close" data-close>✕</button>
+    </div>
+    <p>${escapeHtml(t.venue)} · ${timeLabel(t.start)} · ফি ${formatBdt(t.fee)}</p>
+    <div class="field"><label>নাম</label><input id="jName" value="${escapeHtml(u.name||"")}" /></div>
+    <div class="field"><label>মোবাইল</label><input id="jPhone" value="${escapeHtml(u.phone||"")}" /></div>
+    <div class="field">
+      <label>পেমেন্ট পদ্ধতি</label>
+      <div class="pay-options" role="group">
+        <button class="pay-option" data-pay="bkash" aria-pressed="true">bKash</button>
+        <button class="pay-option" data-pay="nagad" aria-pressed="false">Nagad</button>
+      </div>
+      <div class="hint">পেমেন্ট যাবে অর্গানাইজারের বিকাশ/নগদ নম্বরে: <b>${escapeHtml(t.organizerBkash||"অজানা")}</b></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%" id="jPayBtn">🔒 সুরক্ষিতভাবে পেমেন্ট করুন</button>
+  `);
+  $$("[data-close]").forEach(b=>b.addEventListener("click", closeModal));
+  let pay = "bkash";
+  $$(".pay-option").forEach(b => b.addEventListener("click", () => {
+    $$(".pay-option").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true"); pay = b.dataset.pay;
+  }));
+  $("#jPayBtn").addEventListener("click", async () => {
+    const name = $("#jName").value.trim();
+    const phone = $("#jPhone").value.trim();
+    if (!name || !isBangladeshPhone(phone)){ toast("সঠিক নাম ও বৈধ বাংলাদেশি নম্বর দিন"); return; }
+    if ((t.joined||0) >= t.max){ toast("দুঃখিত, সিট ফুল হয়ে গেছে"); return; }
+    t.joined = (t.joined||0) + 1;
+    const payment = { id:uid("pay"), tournamentId:t.id, tournamentTitle:t.title, userName:name,
+      phone, amount:t.fee, method:pay, status:"paid", createdAt:Date.now() };
+    state.payments.push(payment);
+    DB.save(DB.KEY_T, state.tournaments); DB.save(DB.KEY_P, state.payments);
+    /* Firestore-এ রিয়েল-টাইম আপডেট */
+    try {
+      await updateDoc(doc(db,"tournaments",t.id), { joined: t.joined });
+      await addDoc(collection(db,"payments"), {
+        tournamentId:t.id, tournamentTitle:t.title, userName:name, phone,
+        amount:t.fee, method:pay, status:"paid", createdAt:serverTimestamp()
+      });
+    } catch(_){}
+    closeModal(); toast("✅ পেমেন্ট সফল — টুরনামেন্টে জয়েন সম্পন্ন!");
+    render();
+  });
+}
+
+/* ============================================================
+   ১০. ডিটেইল
+   ============================================================ */
+function renderDetail(id){
+  const t = state.tournaments.find(x=>x.id===id);
+  if (!t){ $("#app").innerHTML = `<div class="detail-wrap"><div class="empty"><h3 class="empty-title">টুরনামেন্ট পাওয়া যায়নি</h3><a class="btn btn-primary mt16" href="#/">হোমে ফিরুন</a></div></div>`; return; }
+  const photos = (t.photos||[]).filter(Boolean);
+  $("#app").innerHTML = `
+    <div class="detail-wrap">
+      <a href="#/" class="btn btn-ghost btn-sm" style="margin-bottom:16px">← ফিরে যান</a>
+      <div class="detail-head">
+        <div>
+          <h1 class="detail-title">${escapeHtml(t.title)}</h1>
+          <p class="section-desc">${escapeHtml(t.district||"")} · ${escapeHtml(t.venue)}</p>
+        </div>
+        ${statusPill(t)}
+      </div>
+      ${photos.length ? `<div class="detail-card"><div style="font-size:13px;color:var(--text-muted);margin-bottom:8px">মাঠের ছবি</div><div class="gallery">${photos.map((p,i)=>`<img src="${escapeHtml(p)}" alt="মাঠের ছবি ${i+1}" loading="lazy" />`).join("")}</div></div>` : ""}
+      <div class="detail-card">
+        <div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><div class="label">মাঠ</div><div class="value">${escapeHtml(t.venue)}</div></div></div>
+        <div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><div class="label">শুরুর সময়</div><div class="value">${timeLabel(t.start)} · ${countdownText(t.start)}</div></div></div>
+        ${t.reportingTime ? `<div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg><div><div class="label">রিপোর্টিং টাইম</div><div class="value">${timeLabel(t.reportingTime)} — এই সময়ের আগে মাঠে উপস্থিত থাকুন</div></div></div>` : ""}
+        <div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><div><div class="label">এন্ট্রি ফি</div><div class="value">${formatBdt(t.fee)}</div></div></div>
+        <div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><div><div class="label">সিট</div><div class="value">${t.joined||0}/${t.max} পূর্ণ</div></div></div>
+        <div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div><div class="label">অর্গানাইজার</div><div class="value">${escapeHtml(t.organizer)} ${t.verified?'<span class="verified" style="vertical-align:middle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.4 3.4-.4.6 3.4L21 9l-1.6 3L21 15l-2.6 1.6-.6 3.4-3.4-.4L12 22l-2.4-2.4-3.4.4-.6-3.4L3 15l1.6-3L3 9l2.6-1.6.6-3.4 3.4.4z"/></svg></span>':""}</div></div></div>
+        <div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><div class="label">বিবরণ</div><div class="value" style="font-weight:400;color:var(--text-body)">${escapeHtml(t.description||"কোনো বিবরণ নেই।")}</div></div></div>
+      </div>
+      <div class="card-actions" style="max-width:420px">
+        ${t.status==="live" ? `<button class="btn btn-primary" id="dLiveBtn">লাইভ দেখুন</button>` : `<button class="btn btn-primary" id="dJoinBtn">জয়েন করুন</button>`}
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=${t.lat||23.81},${t.lng||90.41}" target="_blank" rel="noopener">দিকনির্দেশ</a>
+      </div>
+    </div>
+  `;
+  $("#dLiveBtn")?.addEventListener("click", ()=>openLiveModal(t));
+  $("#dJoinBtn")?.addEventListener("click", ()=>openJoinModal(t));
+}
+
+/* ============================================================
+   ১১. টুর্নামেন্ট পোস্ট (গুগল লোগোসহ + মাঠের ছবি)
+   ============================================================ */
+function renderPost(){
+  if (!state.session){
+    $("#app").innerHTML = `
+      <div class="detail-wrap">
+        <div class="empty">
+          <h3 class="empty-title">টুরনামেন্ট পোস্ট করতে লগইন করুন</h3>
+          <p class="empty-desc">গুগল দিয়ে লগইন/রেজিস্ট্রেশন করে টুরনামেন্ট পোস্ট করুন।</p>
+          <button class="google-btn" id="postLoginBtn" style="max-width:340px;margin:0 auto">${GOOGLE_LOGO} গুগল দিয়ে লগইন / সাইন আপ করুন</button>
+        </div>
+      </div>`;
+    $("#postLoginBtn").addEventListener("click", googleLogin);
+    return;
+  }
+  const districtOptions = UNIQUE_DISTRICTS.map(d=>`<option value="${escapeHtml(d[0])}">${escapeHtml(d[0])}</option>`).join("");
+  $("#app").innerHTML = `
+    <div class="detail-wrap">
+      <a href="#/" class="btn btn-ghost btn-sm" style="margin-bottom:16px">← ফিরে যান</a>
+      <h1 class="detail-title">টুর্নামেন্ট পোস্ট করুন</h1>
+      <p class="section-desc mt8">সব তথ্য সঠিকভাবে দিন — অ্যাডমিন যাচাই করে অনুমোদন করবেন। অনুমোদনের আগে টুর্নামেন্ট পাবলিকলি দেখা যাবে না।</p>
+      <div class="detail-card mt16">
+        <div class="field"><label>টুরনামেন্টের নাম</label><input id="pTitle" placeholder="যেমন: ঢাকা ব্যাডমিন্টন ওপেন" /></div>
+        <div class="field"><label>স্পোর্ট</label><select id="pSport"><option value="badminton">ব্যাডমিন্টন</option><option value="cricket">ক্রিকেট</option><option value="football">ফুটবল</option></select></div>
+        <div class="field"><label>জেলা</label><select id="pDistrict">${districtOptions}</select></div>
+        <div class="field"><label>মাঠের নাম</label><input id="pVenue" placeholder="যেমন: মিরপুর ইনডোর স্টেডিয়াম" /></div>
+        <div class="field"><label>শুরুর তারিখ ও সময়</label><input id="pStart" type="datetime-local" /></div>
+        <div class="field"><label>রিপোর্টিং টাইম (মাঠে উপস্থিত হওয়ার সময়)</label><input id="pReporting" type="datetime-local" /><div class="hint">এই সময়ের আগে সব দলকে মাঠে উপস্থিত থাকতে হবে</div></div>
+        <div class="field"><label>এন্ট্রি ফি (টাকা)</label><input id="pFee" type="number" min="0" placeholder="500" /></div>
+        <div class="field"><label>সর্বোচ্চ পার্টিসিপেন্ট</label><input id="pMax" type="number" min="2" placeholder="32" /></div>
+        <div class="field"><label>আয়োজকের নাম</label><input id="pOrg" placeholder="যেমন: Dhaka Sports Club" /></div>
+        <div class="field"><label>আয়োজকের মোবাইল</label><input id="pOrgPhone" placeholder="01XXXXXXXXX" maxlength="11" /></div>
+        <div class="field"><label>বিকাশ নম্বর (যেখানে এন্ট্রি ফি যাবে)</label><input id="pBkash" placeholder="01XXXXXXXXX" maxlength="11" /></div>
+        <div class="field"><label>বিবরণ</label><textarea id="pDesc" placeholder="টুরনামেন্ট সম্পর্কে সংক্ষিপ্ত বিবরণ…"></textarea></div>
+
+        <div class="field">
+          <label>মাঠের ছবি (অবশ্যই কমপক্ষে ১টি, সর্বোচ্চ ৪টি)</label>
+          <input id="pPhotos" type="file" accept="image/*" multiple />
+          <div class="hint">ছবি আপলোড করে URL দিন অথবা সরাসরি ছবি নির্বাচন করুন — অথবা নিচে ছবির লিংক পেস্ট করুন।</div>
+          <div class="photo-preview" id="photoPreview"></div>
+          <div class="mt8"><input id="pPhotoUrls" placeholder="ছবির লিংক (কমা দিয়ে একাধিক, যেমন: https://...,https://...)" /></div>
+        </div>
+
+        <div class="field"><label>লাইভ ভিডিও লিংক (ঐচ্ছিক)</label><input id="pVideo" placeholder="https://www.youtube.com/embed/..." /></div>
+        <div class="field"><label>প্রমাণ (ঐচ্ছিক)</label><input id="pProof" placeholder="মাঠ/আয়োজকের ছবি বা ডকুমেন্টের লিংক" /><div class="hint">অ্যাডমিন সন্দেহ হলে ফোন করে যাচাই করবেন।</div></div>
+        <button class="btn btn-primary" id="pSubmit">অনুমোদনের জন্য জমা দিন</button>
+      </div>
+    </div>
+  `;
+  let selectedFiles = [];
+  $("#pPhotos").addEventListener("change", e => {
+    selectedFiles = [...e.target.files].slice(0,4);
+    const prev = $("#photoPreview");
+    prev.innerHTML = selectedFiles.map(f => `<img src="${URL.createObjectURL(f)}" alt="প্রিভিউ" />`).join("");
+    if (selectedFiles.length > 4) toast("সর্বোচ্চ ৪টি ছবি দেওয়া যাবে");
+  });
+  $("#pSubmit").addEventListener("click", async () => {
+    const title = $("#pTitle").value.trim();
+    const venue = $("#pVenue").value.trim();
+    const org = $("#pOrg").value.trim();
+    const orgPhone = $("#pOrgPhone").value.trim();
+    const bkash = $("#pBkash").value.trim();
+    const fee = +$("#pFee").value;
+    const max = +$("#pMax").value;
+    const startVal = $("#pStart").value;
+    const reportVal = $("#pReporting").value;
+    if (!title || !venue || !org || !isBangladeshPhone(orgPhone) || !isBangladeshPhone(bkash) || !fee || !max || !startVal){
+      toast("সব প্রয়োজনীয় ঘর সঠিকভাবে পূরণ করুন"); return;
+    }
+    /* ছবি সংগ্রহ: আপলোড + URL */
+    let photos = [];
+    const urlInput = $("#pPhotoUrls").value.trim();
+    if (urlInput) photos.push(...urlInput.split(",").map(s=>s.trim()).filter(Boolean));
+    if (selectedFiles.length){
+      toast("ছবি আপলোড হচ্ছে…");
+      for (const f of selectedFiles){
+        try {
+          const sref = storageRef(storage, `tournaments/${Date.now()}_${f.name}`);
+          const snap = await uploadBytes(sref, f);
+          const url = await getDownloadURL(snap.ref);
+          photos.push(url);
+        } catch(err){
+          /* Storage না থাকলে Base64 ফলব্যাক */
+          try {
+            const b64 = await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(f); });
+            photos.push(b64);
+          } catch(_){}
+        }
+      }
+    }
+    photos = photos.slice(0,4);
+    if (!photos.length){
+      toast("অবশ্যই কমপক্ষে ১টি মাঠের ছবি দিন (আপলোড বা লিংক)"); return;
+    }
+    const districtObj = UNIQUE_DISTRICTS.find(d=>d[0]===$("#pDistrict").value) || UNIQUE_DISTRICTS[0];
+    const t = {
+      id: uid("t"), title, sport:$("#pSport").value, district:districtObj[0],
+      venue, lat:districtObj[1], lng:districtObj[2],
+      start: new Date(startVal).getTime(),
+      reportingTime: reportVal ? new Date(reportVal).getTime() : null,
+      fee, max, joined:0,
+      organizer: org, organizerPhone: orgPhone, organizerBkash: bkash,
+      verified:false, rating:"নতুন", status:"upcoming", approval:"pending",
+      videoUrl: $("#pVideo").value.trim(), description: $("#pDesc").value.trim(),
+      proof: $("#pProof").value.trim(), photos,
+      postedBy: state.session.email || state.session.name,
+      postedByUid: state.session.uid || state.session.id,
+      createdAt: Date.now()
+    };
+    state.tournaments.push(t);
+    DB.save(DB.KEY_T, state.tournaments);
+    try {
+      await setDoc(doc(db,"tournaments",t.id), { ...t, createdAt: serverTimestamp() });
+    } catch(err){ console.warn("Firestore save:", err); }
+    toast("✅ জমা হয়েছে — অ্যাডমিন যাচাই করে অনুমোদন করবেন");
+    navigate("#/");
+  });
+}
+
+/* ============================================================
+   ১২. প্রোফাইল পেজ (প্রোফাইল আইকনে ক্লিক করলে)
+   ============================================================ */
+function renderProfile(){
+  if (!state.session){
+    $("#app").innerHTML = `
+      <div class="profile-wrap">
+        <div class="empty">
+          <h3 class="empty-title">প্রোফাইল দেখতে লগইন করুন</h3>
+          <p class="empty-desc">গুগল দিয়ে লগইন করুন।</p>
+          <button class="google-btn" id="profLoginBtn" style="max-width:340px;margin:0 auto">${GOOGLE_LOGO} গুগল দিয়ে লগইন / সাইন আপ করুন</button>
+        </div>
+      </div>`;
+    $("#profLoginBtn").addEventListener("click", googleLogin);
+    return;
+  }
+  const s = state.session;
+  const myPayments = state.payments.filter(p => (p.phone === s.phone) || (p.userName === s.name));
+  const myTournaments = state.tournaments.filter(t =>
+    (t.postedByUid && t.postedByUid === (s.uid || s.id)) ||
+    (t.postedBy && s.email && t.postedBy === s.email)
+  );
+  $("#app").innerHTML = `
+    <div class="profile-wrap">
+      <a href="#/" class="btn btn-ghost btn-sm" style="margin-bottom:16px">← হোমে ফিরুন</a>
+      <div class="profile-card">
+        <div class="profile-head">
+          ${s.avatar ? `<img class="profile-avatar" src="${escapeHtml(s.avatar)}" alt="প্রোফাইল" />`
+            : `<div class="profile-avatar" style="display:grid;place-items:center;font-weight:700;font-size:28px;color:var(--text)">${escapeHtml((s.name||"U").slice(0,1).toUpperCase())}</div>`}
+          <div>
+            <div class="profile-name">${escapeHtml(s.name||"ব্যবহারকারী")}</div>
+            <div class="profile-email">${escapeHtml(s.email||"")}</div>
+          </div>
+        </div>
+        <div class="kv">
+          <div class="kv-row"><span>মোবাইল নম্বর</span><span>${escapeHtml(s.phone||"—")}</span></div>
+          <div class="kv-row"><span>রোল</span><span>${s.isAdmin?"অ্যাডমিন":"সাধারণ ব্যবহারকারী"}</span></div>
+          <div class="kv-row"><span>মোট জয়েন</span><span>${myPayments.length}</span></div>
+          <div class="kv-row"><span>পোস্ট করা টুরনামেন্ট</span><span>${myTournaments.length}</span></div>
+        </div>
+        <div class="mt16" style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-primary btn-sm" href="#/post">নতুন টুরনামেন্ট পোস্ট</a>
+          ${s.isAdmin ? `<a class="btn btn-ghost btn-sm" href="#/admin">অ্যাডমিন প্যানেল</a>` : ""}
+          <button class="btn btn-ghost btn-sm" id="profLogout">লগআউট</button>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <h3 class="section-title" style="font-size:17px;margin-bottom:10px">আমার পেমেন্ট হিস্ট্রি</h3>
+        ${myPayments.length ? myPayments.map(p=>`
+          <div class="kv-row">
+            <span>${escapeHtml(p.tournamentTitle||"টুরনামেন্ট")} · ${escapeHtml(p.userName)} · ${p.method==="bkash"?"বিকাশ":"নগদ"}</span>
+            <span>${formatBdt(p.amount)} · ${p.status==="paid"?"✅ পেইড":"⏳"}</span>
+          </div>
+        `).join("") : `<p style="font-size:14px;color:var(--text-muted)">এখনো কোনো পেমেন্ট নেই।</p>`}
+      </div>
+
+      <div class="profile-card">
+        <h3 class="section-title" style="font-size:17px;margin-bottom:10px">আমার পোস্ট করা টুরনামেন্ট</h3>
+        ${myTournaments.length ? myTournaments.map(t=>`
+          <div class="kv-row">
+            <span><a href="#/tournament/${t.id}" style="text-decoration:underline">${escapeHtml(t.title)}</a> · ${escapeHtml(t.district)}</span>
+            <span>${t.approval==="approved"?"✅ অনুমোদিত":t.approval==="rejected"?"❌ বাতিল":"⏳ অপেক্ষমাণ"}</span>
+          </div>
+        `).join("") : `<p style="font-size:14px;color:var(--text-muted)">এখনো কোনো টুরনামেন্ট পোস্ট করেননি।</p>`}
+      </div>
+    </div>
+  `;
+  $("#profLogout").addEventListener("click", logout);
+}
+function logout(){
+  try { signOut(auth); } catch(_){}
+  state.session = null; DB.save(DB.KEY_S, null);
+  toast("লগআউট হয়েছে"); renderHeader(); navigate("#/");
+}
+
+/* ============================================================
+   ১৩. অ্যাডমিন প্যানেল
+   ============================================================ */
+function renderAdmin(){
+  if (!state.session || !state.session.isAdmin){
+    $("#app").innerHTML = `
+      <div class="detail-wrap">
+        <div class="empty">
+          <h3 class="empty-title">অ্যাডমিন লগইন প্রয়োজন</h3>
+          <p class="empty-desc">শুধু অনুমোদিত অ্যাডমিন এই প্যানেলে ঢুকতে পারবেন।</p>
+          <div class="field" style="max-width:320px;margin:16px auto 0;text-align:left">
+            <label>অ্যাডমিন ইমেইল</label><input id="admEmail" value="${APP.adminEmail}" />
+          </div>
+          <div class="field" style="max-width:320px;margin:8px auto 0;text-align:left">
+            <label>পাসওয়ার্ড</label><input id="admPass" type="password" placeholder="পাসওয়ার্ড" />
+          </div>
+          <button class="btn btn-primary mt16" id="admLoginBtn">অ্যাডমিন লগইন</button>
+        </div>
+      </div>`;
+    $("#admLoginBtn").addEventListener("click", () => {
+      if ($("#admEmail").value.trim() === APP.adminEmail && $("#admPass").value === APP.adminPassword){
+        const admin = { name:"অ্যাডমিন", email:APP.adminEmail, phone:"", avatar:"", isAdmin:true, id:uid("adm"), uid:uid("adm") };
+        state.session = admin; DB.save(DB.KEY_S, admin);
+        renderHeader(); renderAdmin(); toast("অ্যাডমিন লগইন সফল ✅");
+      } else toast("ভুল অ্যাডমিন তথ্য");
+    });
+    return;
+  }
+  const pending = state.tournaments.filter(t=>t.approval==="pending");
+  const all = state.tournaments;
+  const live = all.filter(t=>t.status==="live").length;
+  const paid = state.payments.filter(p=>p.status==="paid").length;
+  const revenue = state.payments.filter(p=>p.status==="paid").reduce((s,p)=>s+p.amount,0);
+  $("#app").innerHTML = `
+    <div class="admin-shell">
+      <div class="admin-top">
+        <h1 class="admin-title">MatherDak অ্যাডমিন প্যানেল</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-ghost btn-sm" href="#/">সাইট দেখুন</a>
+          <button class="btn btn-ghost btn-sm" id="admLogout">লগআউট</button>
+        </div>
+      </div>
+      <div class="admin-metrics">
+        <div class="admin-metric"><b>${all.length}</b><span>মোট টুরনামেন্ট</span></div>
+        <div class="admin-metric"><b>${live}</b><span>লাইভ</span></div>
+        <div class="admin-metric"><b>${paid}</b><span>পেইড রেজিস্ট্রেশন</span></div>
+        <div class="admin-metric"><b>${formatBdt(revenue)}</b><span>মোট কালেকশন</span></div>
+      </div>
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab" data-tab="pending" aria-selected="true">অনুমোদনের অপেক্ষায় (${pending.length})</button>
+        <button class="admin-tab" data-tab="all" aria-selected="false">সব টুরনামেন্ট (${all.length})</button>
+        <button class="admin-tab" data-tab="payments" aria-selected="false">পেমেন্ট (${state.payments.length})</button>
+      </div>
+      <div id="adminContent"></div>
+    </div>
+  `;
+  $("#admLogout").addEventListener("click", logout);
+  $$(".admin-tab").forEach(tab => tab.addEventListener("click", () => {
+    $$(".admin-tab").forEach(t=>t.setAttribute("aria-selected","false"));
+    tab.setAttribute("aria-selected","true");
+    renderAdminTab(tab.dataset.tab);
+  }));
+  renderAdminTab("pending");
+}
+function renderAdminTab(tab){
+  const box=$("#adminContent"); if(!box) return;
+  if (tab === "pending"){
+    const pending = state.tournaments.filter(t=>t.approval==="pending");
+    if (!pending.length){ box.innerHTML = `<div class="admin-panel"><p>কোনো অপেক্ষমাণ টুরনামেন্ট নেই।</p></div>`; return; }
+    box.innerHTML = `<div class="admin-panel"><h3>অনুমোদনের অপেক্ষমাণ</h3>
+      <div style="overflow:auto"><table class="admin-table"><thead><tr><th>নাম</th><th>জেলা</th><th>মাঠ</th><th>আয়োজক</th><th>ফোন/বিকাশ</th><th>ফি</th><th>ছবি</th><th>অ্যাকশন</th></tr></thead><tbody>
+      ${pending.map(t=>`<tr>
+        <td>${escapeHtml(t.title)}</td><td>${escapeHtml(t.district)}</td><td>${escapeHtml(t.venue)}</td>
+        <td>${escapeHtml(t.organizer)}</td><td>${escapeHtml(t.organizerPhone)} / ${escapeHtml(t.organizerBkash)}</td>
+        <td>${formatBdt(t.fee)}</td>
+        <td>${(t.photos||[]).length} টি</td>
+        <td><div class="admin-actions">
+          <button class="admin-btn ok" data-approve="${t.id}">অনুমোদন</button>
+          <button class="admin-btn no" data-reject="${t.id}">বাতিল</button>
+          <a class="admin-btn" href="tel:${escapeHtml(t.organizerPhone)}">কল</a>
+        </div></td></tr>`).join("")}
+      </tbody></table></div></div>`;
+    $$("[data-approve]").forEach(b=>b.addEventListener("click", async ()=>{
+      const t = state.tournaments.find(x=>x.id===b.dataset.approve);
+      t.approval="approved"; t.verified=true; if(t.status==="pending") t.status="upcoming";
+      DB.save(DB.KEY_T, state.tournaments);
+      try { await updateDoc(doc(db,"tournaments",t.id), { approval:"approved", verified:true, status:t.status }); } catch(_){}
+      toast("✅ অনুমোদিত"); renderAdmin();
+    }));
+    $$("[data-reject]").forEach(b=>b.addEventListener("click", async ()=>{
+      const t = state.tournaments.find(x=>x.id===b.dataset.reject);
+      t.approval="rejected";
+      DB.save(DB.KEY_T, state.tournaments);
+      try { await updateDoc(doc(db,"tournaments",t.id), { approval:"rejected" }); } catch(_){}
+      toast("বাতিল করা হয়েছে"); renderAdmin();
+    }));
+  } else if (tab === "all"){
+    box.innerHTML = `<div class="admin-panel"><h3>সব টুরনামেন্ট</h3>
+      <div style="overflow:auto"><table class="admin-table"><thead><tr><th>নাম</th><th>জেলা</th><th>স্পোর্ট</th><th>স্ট্যাটাস</th><th>সিট</th><th>অ্যাকশন</th></tr></thead><tbody>
+      ${state.tournaments.map(t=>`<tr>
+        <td>${escapeHtml(t.title)}</td><td>${escapeHtml(t.district)}</td><td>${SPORT_LABEL[t.sport]}</td>
+        <td>${t.approval==="pending"?"⏳ অপেক্ষমাণ":t.approval==="rejected"?"❌ বাতিল":(t.status==="live"?"🔴 লাইভ":t.status==="upcoming"?"আসন্ন":"সম্পন্ন")}</td>
+        <td>${t.joined||0}/${t.max}</td>
+        <td><div class="admin-actions">
+          <button class="admin-btn" data-toggle-live="${t.id}">${t.status==="live"?"লাইভ বন্ধ":"লাইভ করুন"}</button>
+          <button class="admin-btn" data-edit-video="${t.id}">ভিডিও</button>
+          <button class="admin-btn no" data-delete="${t.id}">মুছুন</button>
+        </div></td></tr>`).join("")}
+      </tbody></table></div></div>`;
+    $$("[data-toggle-live]").forEach(b=>b.addEventListener("click", async ()=>{
+      const t = state.tournaments.find(x=>x.id===b.dataset.toggleLive);
+      t.status = t.status==="live" ? "upcoming" : "live";
+      DB.save(DB.KEY_T, state.tournaments);
+      try { await updateDoc(doc(db,"tournaments",t.id), { status: t.status }); } catch(_){}
+      renderAdmin();
+    }));
+    $$("[data-edit-video]").forEach(b=>b.addEventListener("click", async ()=>{
+      const t = state.tournaments.find(x=>x.id===b.dataset.editVideo);
+      const url = prompt("লাইভ ভিডিও URL (YouTube embed লিংক):", t.videoUrl||"");
+      if (url !== null){
+        t.videoUrl = url.trim(); DB.save(DB.KEY_T, state.tournaments);
+        try { await updateDoc(doc(db,"tournaments",t.id), { videoUrl: t.videoUrl }); } catch(_){}
+        toast("ভিডিও লিংক আপডেট হয়েছে");
+      }
+    }));
+    $$("[data-delete]").forEach(b=>b.addEventListener("click", async ()=>{
+      if (!confirm("নিশ্চিত? এই টুরনামেন্ট মুছে ফেলা হবে।")) return;
+      const id = b.dataset.delete;
+      state.tournaments = state.tournaments.filter(x=>x.id!==id);
+      DB.save(DB.KEY_T, state.tournaments);
+      try { await deleteDoc(doc(db,"tournaments",id)); } catch(_){}
+      renderAdmin(); toast("মুছে ফেলা হয়েছে");
+    }));
+  } else if (tab === "payments"){
+    if (!state.payments.length){ box.innerHTML = `<div class="admin-panel"><p>এখনো কোনো পেমেন্ট নেই।</p></div>`; return; }
+    box.innerHTML = `<div class="admin-panel"><h3>পেমেন্ট রেকর্ড</h3>
+      <div style="overflow:auto"><table class="admin-table"><thead><tr><th>সময়</th><th>টুরনামেন্ট</th><th>ব্যবহারকারী</th><th>ফোন</th><th>পদ্ধতি</th><th>পরিমাণ</th><th>স্ট্যাটাস</th></tr></thead><tbody>
+      ${state.payments.map(p=>{
+        const t = state.tournaments.find(x=>x.id===p.tournamentId);
+        return `<tr>
+          <td>${timeLabel(p.createdAt)}</td>
+          <td>${escapeHtml(t?t.title:(p.tournamentTitle||"—"))}</td>
+          <td>${escapeHtml(p.userName)}</td><td>${escapeHtml(p.phone)}</td>
+          <td>${p.method==="bkash"?"বিকাশ":"নগদ"}</td><td>${formatBdt(p.amount)}</td>
+          <td>${p.status==="paid"?"✅ পেইড":"⏳ অপেক্ষমাণ"}</td>
+        </tr>`;
+      }).join("")}
+      </tbody></table></div></div>`;
+  }
+}
+
+/* ============================================================
+   ১৪. পলিসি / স্ট্যাটিক পেজ (AdSense অনুমোদনের জন্য)
+   ============================================================ */
+function renderPolicy(which){
+  const updated = `সর্বশেষ আপডেট: ${new Date().toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"})}`;
+  const content = {
+    privacy: `
+      <h1>প্রাইভেসি পলিসি</h1><p class="updated">${updated}</p>
+      <p>MatherDak (matherdak.com) আপনার গোপনীয়তাকে গুরুত্ব দেয়। এই পলিসি ব্যাখ্যা করে আমরা কী তথ্য সংগ্রহ করি, কীভাবে ব্যবহার করি এবং আপনার অধিকার কী।</p>
+      <h2>আমরা যে তথ্য সংগ্রহ করি</h2>
+      <ul>
+        <li>গুগল অ্যাকাউন্টের নাম, ইমেইল ও প্রোফাইল ছবি (লগইনের সময়)</li>
+        <li>মোবাইল নম্বর (রেজিস্ট্রেশন ও যোগাযোগের জন্য)</li>
+        <li>টুর্নামেন্ট পোস্টিংয়ের তথ্য (মাঠ, ছবি, আয়োজকের নম্বর)</li>
+        <li>পেমেন্টের তথ্য (বিকাশ/নগদ নম্বর, পরিমাণ, স্ট্যাটাস)</li>
+        <li>ডিভাইসের অবস্থান (শুধু আপনি অনুমতি দিলে — কাছের টুর্নামেন্ট দেখাতে)</li>
+        <li>কুকি ও ব্যবহারের পরিসংখ্যান (বিজ্ঞাপন ও উন্নয়নের জন্য)</li>
+      </ul>
+      <h2>তথ্য কীভাবে ব্যবহার করি</h2>
+      <ul>
+        <li>টুরনামেন্ট ডিসকভারি ও রেজিস্ট্রেশন সেবা দেওয়ার জন্য</li>
+        <li>অর্গানাইজার যাচাই ও নিরাপত্তার জন্য</li>
+        <li>গ্রাহক সহায়তা ও যোগাযোগের জন্য</li>
+        <li>বিজ্ঞাপন (Google AdSense) দেখানোর জন্য</li>
+      </ul>
+      <h2>তৃতীয় পক্ষ</h2>
+      <p>আমরা Firebase (Google) দিয়ে ডেটা সংরক্ষণ করি, এবং Google AdSense-এর মাধ্যমে বিজ্ঞাপন দেখাই। Google-এর কুকি ব্যবহার সম্পর্কে জানতে <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener" style="text-decoration:underline">Google বিজ্ঞাপন নীতি</a> দেখুন।</p>
+      <h2>আপনার অধিকার</h2>
+      <p>আপনি যেকোনো সময় আপনার তথ্য দেখতে, সংশোধন করতে বা মুছে ফেলার অনুরোধ করতে পারেন — <a href="#/contact" style="text-decoration:underline">যোগাযোগ পেজ</a> থেকে।</p>
+      <h2>নিরাপত্তা</h2>
+      <p>ডেটা এনক্রিপ্টেড HTTPS-এর মাধ্যমে স্থানান্তরিত হয়। তবে ইন্টারনেটে ১০০% নিরাপত্তা নিশ্চিত করা সম্ভব নয়।</p>
+      <h2>পরিবর্তন</h2>
+      <p>এই পলিসি সময়ে সময়ে আপডেট হতে পারে — পরিবর্তন হলে এই পেজে জানানো হবে।</p>
+    `,
+    terms: `
+      <h1>টার্মস অফ সার্ভিস</h1><p class="updated">${updated}</p>
+      <p>MatherDak ব্যবহার করার আগে এই শর্তাবলি মনোযোগ দিয়ে পড়ুন। সাইট ব্যবহার করলে আপনি এগুলো মেনে নিচ্ছেন।</p>
+      <h2>সেবা</h2>
+      <p>MatherDak একটি প্ল্যাটফর্ম যেখানে ব্যবহারকারীরা স্পোর্টস টুর্নামেন্ট খুঁজে, পোস্ট করে ও রেজিস্ট্রেশন করে। আমরা সরাসরি কোনো ম্যাচ আয়োজন করি না — আয়োজক ও অংশগ্রহণকারীর মধ্যে সমন্বয়ের মাধ্যম মাত্র।</p>
+      <h2>ব্যবহারকারীর দায়িত্ব</h2>
+      <ul>
+        <li>সঠিক ও বৈধ তথ্য দেওয়া (নাম, মোবাইল নম্বর, মাঠের তথ্য)</li>
+        <li>একই মোবাইল নম্বর একাধিক অ্যাকাউন্টে ব্যবহার না করা</li>
+        <li>ভুয়া বা প্রতারণামূলক টুর্নামেন্ট পোস্ট না করা</li>
+        <li>অন্য ব্যবহারকারীর তথ্যের অপব্যবহার না করা</li>
+      </ul>
+      <h2>পেমেন্ট</h2>
+      <p>এন্ট্রি ফি সরাসরি আয়োজকের বিকাশ/নগদ নম্বরে পাঠানো হয়। MatherDak লেনদেনের দায়ভার বহন করে না, তবে অভিযোগ পেলে তদন্তে সহায়তা করে।</p>
+      <h2>নিষিদ্ধ কার্যক্রম</h2>
+      <p>অবৈধ, হয়রানিমূলক, প্রতারণামূলক বা কপিরাইট লঙ্ঘনকারী কনটেন্ট নিষিদ্ধ। লঙ্ঘন হলে অ্যাকাউন্ট বন্ধ করা হবে।</p>
+      <h2>দায় সীমাবদ্ধতা</h2>
+      <p>টুর্নামেন্ট চলাকালীন কোনো দুর্ঘটনা, আঘাত বা আর্থিক ক্ষতির জন্য MatherDak দায়ী থাকবে না।</p>
+      <h2>শর্ত পরিবর্তন</h2>
+      <p>আমরা যেকোনো সময় এই শর্তাবলি পরিবর্তন করতে পারি — পরিবর্তন এই পেজে প্রকাশিত হবে।</p>
+    `,
+    about: `
+      <h1>আমাদের সম্পর্কে</h1><p class="updated">${updated}</p>
+      <p>MatherDak বাংলাদেশের একটি স্পোর্টস টুর্নামেন্ট ডিসকভারি প্ল্যাটফর্ম। আমাদের লক্ষ্য — দেশের সব জেলার ব্যাডমিন্টন, ক্রিকেট, ফুটবলসহ সব ধরনের আউটডোর টুর্নামেন্ট এক জায়গায় এনে খেলোয়াড় ও আয়োজকদের সংযুক্ত করা।</p>
+      <h2>আমরা যা করি</h2>
+      <ul>
+        <li>আপনার জেলার লাইভ ও আসন্ন টুর্নামেন্ট দেখানো</li>
+        <li>মাঠ, সময়, সিট, ফি ও আয়োজকের যাচাইকৃত তথ্য দেওয়া</li>
+        <li>সহজ রেজিস্ট্রেশন ও পেমেন্ট সুবিধা</li>
+        <li>আয়োজকদের জন্য টুর্নামেন্ট পোস্টিং ও ভেরিফিকেশন</li>
+      </ul>
+      <h2>যোগাযোগ</h2>
+      <p>ইমেইল: ${APP.supportEmail}<br/>ফোন: ${APP.supportPhone}<br/>ফেসবুক: <a href="${APP.fbPage}" target="_blank" rel="noopener" style="text-decoration:underline">Likhun</a></p>
+    `,
+    contact: `
+      <h1>যোগাযোগ</h1><p class="updated">${updated}</p>
+      <p>যেকোনো প্রশ্ন, অভিযোগ বা সহায়তার জন্য আমাদের সাথে যোগাযোগ করুন।</p>
+      <div class="detail-card mt16">
+        <div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg><div><div class="label">ইমেইল</div><div class="value">${APP.supportEmail}</div></div></div>
+        <div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg><div><div class="label">হেল্পলাইন</div><div class="value">${APP.supportPhone}</div></div></div>
+        <div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><div><div class="label">ফেসবুক</div><div class="value"><a href="${APP.fbPage}" target="_blank" rel="noopener" style="text-decoration:underline">Likhun</a></div></div></div>
+        <div class="detail-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><div class="label">ঠিকানা</div><div class="value">ঢাকা, বাংলাদেশ</div></div></div>
+      </div>
+    `,
+    refund: `
+      <h1>রিফান্ড পলিসি</h1><p class="updated">${updated}</p>
+      <p>MatherDak-এর রিফান্ড নীতি স্বচ্ছ ও ন্যায্য হওয়ার লক্ষ্যে তৈরি।</p>
+      <h2>কখন রিফান্ড পাবেন</h2>
+      <ul>
+        <li>টুর্নামেন্ট আয়োজক কর্তৃক বাতিল হলে — ৭ কার্যদিবসের মধ্যে ১০০% রিফান্ড</li>
+        <li>টুর্নামেন্টের তারিখ/স্থান আগে জানানো ছাড়া পরিবর্তন হলে — ১০০% রিফান্ড</li>
+        <li>ডুপ্লিকেট পেমেন্ট হলে — অতিরিক্ত অংশ ফেরত</li>
+        <li>টুর্নামেন্ট শুরু হওয়ার কমপক্ষে ৪৮ ঘণ্টা আগে বাতিল করলে — ৫০% রিফান্ড</li>
+      </ul>
+      <h2>কখন রিফান্ড পাবেন না</h2>
+      <ul>
+        <li>টুর্নামেন্ট শুরু হওয়ার ২৪ ঘণ্টার মধ্যে বাতিল করলে</li>
+        <li>ব্যক্তিগত কারণে মাঠে উপস্থিত না হলে</li>
+        <li>অযোগ্যতা বা নিয়ম লঙ্ঘনের কারণে বাদ পড়লে</li>
+      </ul>
+      <h2>রিফান্ড প্রক্রিয়া</h2>
+      <p>রিফান্ড অনুরোধ <a href="#/contact" style="text-decoration:underline">যোগাযোগ</a> পেজের মাধ্যমে জানান। যাচাই শেষে একই বিকাশ/নগদ নম্বরে ফেরত দেওয়া হবে।</p>
+    `,
+    disclaimer: `
+      <h1>ডিসক্লেইমার</h1><p class="updated">${updated}</p>
+      <p>MatherDak একটি স্বাধীন প্ল্যাটফর্ম। এই সাইটে প্রকাশিত টুর্নামেন্টের তথ্য আয়োজকদের দেওয়া — আমরা তার সঠিকতা যাচাইয়ের সর্বোচ্চ চেষ্টা করি, তবে সম্পূর্ণ নিশ্চয়তা দিই না।</p>
+      <ul>
+        <li>টুর্নামেন্ট চলাকালীন কোনো দুর্ঘটনা, আঘাত বা ক্ষতির দায় MatherDak বহন করে না</li>
+        <li>আয়োজক ও অংশগ্রহণকারীর মধ্যে যেকোনো বিরোধ তাদের নিজেদের মধ্যে সমাধান করতে হবে</li>
+        <li>বাইরের লিংকে দেওয়া কনটেন্টের জন্য আমরা দায়ী নই</li>
+        <li>সাইটে বিজ্ঞাপন তৃতীয় পক্ষ (Google AdSense) দ্বারা পরিবেশিত — বিজ্ঞাপনের কনটেন্টের দায় বিজ্ঞাপনদাতার</li>
+      </ul>
+    `,
+    cookies: `
+      <h1>কুকি পলিসি</h1><p class="updated">${updated}</p>
+      <p>MatherDak কুকি ও অনুরূপ প্রযুক্তি ব্যবহার করে সাইটের অভিজ্ঞতা উন্নত করতে এবং বিজ্ঞাপন দেখাতে।</p>
+      <h2>আমরা যে কুকি ব্যবহার করি</h2>
+      <ul>
+        <li><b>প্রয়োজনীয় কুকি:</b> লগইন সেশন, থিম পছন্দ সংরক্ষণ</li>
+        <li><b>বিশ্লেষণ কুকি:</b> কোন পেজ কতবার দেখা হচ্ছে তা বোঝার জন্য</li>
+        <li><b>বিজ্ঞাপন কুকি:</b> Google AdSense প্রাসঙ্গিক বিজ্ঞাপন দেখাতে</li>
+      </ul>
+      <h2>কুকি নিয়ন্ত্রণ</h2>
+      <p>আপনার ব্রাউজার সেটিংস থেকে যেকোনো সময় কুকি মুছে ফেলতে বা বন্ধ করতে পারেন। তবে কিছু ফিচার ঠিকমতো কাজ নাও করতে পারে।</p>
+      <h2>Google AdSense</h2>
+      <p>Google AdSense কুকি ব্যবহার করে ব্যবহারকারীর আগ্রহ অনুযায়ী বিজ্ঞাপন দেখায়। বিস্তারিত: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener" style="text-decoration:underline">Google বিজ্ঞাপন নীতি</a>।</p>
+    `
+  }[which] || "<h1>পেজ পাওয়া যায়নি</h1>";
+  $("#app").innerHTML = `<div class="policy-wrap">${content}<div class="mt24"><a href="#/" class="btn btn-ghost btn-sm">← হোমে ফিরুন</a></div></div>`;
+}
+
+/* ============================================================
+   ১৫. জেলা পিকার + হোম ইভেন্ট
+   ============================================================ */
+function bindHomeEvents(){
+  $("#locateBtn").addEventListener("click", requestLocation);
+  const btn=$("#districtBtn"), panel=$("#districtPanel"), list=$("#districtList"), search=$("#districtSearch");
+  function renderDistrictList(filter=""){
+    const f = filter.trim().toLowerCase();
+    const items = UNIQUE_DISTRICTS.filter(d => !f || d[0].toLowerCase().includes(f));
+    list.innerHTML = items.map(d => `<button class="district-item" role="option" data-district="${escapeHtml(d[0])}" aria-selected="${state.district===d[0]}">${escapeHtml(d[0])}</button>`).join("");
+    $$(".district-item", list).forEach(it => it.addEventListener("click", () => {
+      state.district = it.dataset.district;
+      const obj = UNIQUE_DISTRICTS.find(d=>d[0]===state.district);
+      state.userLoc = obj ? { lat:obj[1], lng:obj[2] } : null;
+      $("#districtBtnText").textContent = state.district;
+      $("#locationText").textContent = `📍 ${state.district} — আপনার জেলার টুরনামেন্ট দেখানো হচ্ছে`;
+      panel.classList.remove("open"); btn.setAttribute("aria-expanded","false");
+      toast(`${state.district} নির্বাচন করা হয়েছে`); render();
+    }));
+  }
+  renderDistrictList();
+  btn.addEventListener("click", () => {
+    const open = panel.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true":"false");
+    if (open){ search.value=""; renderDistrictList(); search.focus(); }
+  });
+  search.addEventListener("input", e => renderDistrictList(e.target.value));
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#districtPicker")){ panel.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+  });
+  $("#searchInput").addEventListener("input", e => { state.query = e.target.value; render(); });
+  $$(".chip").forEach(chip => chip.addEventListener("click", () => {
+    $$(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+    chip.setAttribute("aria-pressed","true");
+    state.sport = chip.dataset.sport; render();
+  }));
+  $("#sortSelect").addEventListener("change", e => { state.sort = e.target.value; render(); });
+}
+function requestLocation(){
+  if (!navigator.geolocation){ toast("এই ব্রাউজারে লোকেশন সাপোর্ট নেই — জেলা নির্বাচন করুন"); return; }
+  $("#locationText").textContent = "অবস্থান খোঁজা হচ্ছে…";
+  navigator.geolocation.getCurrentPosition(pos => {
+    state.userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    $("#locationText").textContent = "📍 আপনার অবস্থান সক্রিয় — কাছের টুরনামেন্ট দেখানো হচ্ছে";
+    toast("অবস্থান সফলভাবে পাওয়া গেছে ✅"); render();
+  }, () => {
+    $("#locationText").textContent = "অবস্থান পাওয়া যায়নি — জেলা নির্বাচন করুন";
+    toast("লোকেশন পারমিশন দিন অথবা জেলা নির্বাচন করুন");
+  }, { enableHighAccuracy:true, timeout:8000, maximumAge:60000 });
+}
+
+/* ============================================================
+   ১৬. রাউটিং
+   ============================================================ */
+function navigate(hash){ if (location.hash === hash) renderRoute(); else location.hash = hash; }
+function renderRoute(){
+  const hash = location.hash || "#/";
+  window.scrollTo(0,0);
+  if (hash.startsWith("#/tournament/")){
+    renderDetail(hash.split("/")[2]); return;
+  }
+  switch(hash){
+    case "#/post": renderPost(); return;
+    case "#/admin": renderAdmin(); return;
+    case "#/profile": renderProfile(); return;
+    case "#/privacy": renderPolicy("privacy"); return;
+    case "#/terms": renderPolicy("terms"); return;
+    case "#/about": renderPolicy("about"); return;
+    case "#/contact": renderPolicy("contact"); return;
+    case "#/refund": renderPolicy("refund"); return;
+    case "#/disclaimer": renderPolicy("disclaimer"); return;
+    case "#/cookies": renderPolicy("cookies"); return;
+    default: renderHome(); return;
+  }
+}
+
+/* ============================================================
+   ১৭. কুকি ব্যানার (AdSense/GDPR অনুমোদনের জন্য)
+   ============================================================ */
+function renderCookieBanner(){
+  if (DB.load(DB.KEY_C, null)) return;
+  $("#cookieRoot").innerHTML = `
+    <div class="cookie-banner" role="dialog" aria-label="কুকি সম্মতি">
+      <p>আমরা কুকি ব্যবহার করি সাইটের অভিজ্ঞতা উন্নত করতে ও বিজ্ঞাপন দেখাতে। <a href="#/cookies" style="text-decoration:underline;color:var(--text)">কুকি পলিসি</a> পড়ুন।</p>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" id="cookieOk">গ্রহণ করছি</button>
+        <button class="btn btn-ghost" id="cookieNo">শুধু প্রয়োজনীয়</button>
+      </div>
+    </div>`;
+  $("#cookieOk").addEventListener("click", () => { DB.save(DB.KEY_C,{analytics:true,ads:true,ts:Date.now()}); $("#cookieRoot").innerHTML=""; });
+  $("#cookieNo").addEventListener("click", () => { DB.save(DB.KEY_C,{analytics:false,ads:false,ts:Date.now()}); $("#cookieRoot").innerHTML=""; });
+}
+
+/* ============================================================
+   ১৮. গ্লোবাল ইভেন্ট + থিম
+   ============================================================ */
+$("#themeBtn").addEventListener("click", () => {
+  const html = document.documentElement;
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  html.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch(_){}
+  toast(next === "dark" ? "ডার্ক মোড চালু" : "লাইট মোড চালু");
+});
+window.addEventListener("hashchange", renderRoute);
+
+/* ============================================================
+   ১৯. Firebase Auth স্টেট + Firestore রিয়েল-টাইম
+   ============================================================ */
+onAuthStateChanged(auth, async (u) => {
+  if (u){
+    const base = {
+      uid: u.uid, name: u.displayName || "ব্যবহারকারী",
+      email: u.email || "", avatar: u.photoURL || "",
+      isAdmin: (u.email === APP.adminEmail)
+    };
+    let localUser = state.users.find(x => x.uid === u.uid || (x.email && x.email === u.email));
+    if (!localUser){
+      try {
+        const snap = await getDoc(doc(db,"users",u.uid));
+        if (snap.exists()) localUser = { ...snap.data(), uid:u.uid };
+      } catch(_){}
+    }
+    if (localUser && localUser.phone){
+      state.session = { ...base, phone: localUser.phone, id: u.uid };
+      DB.save(DB.KEY_S, state.session);
+      renderHeader();
+    }
+  } else {
+    /* Firebase লগআউট হলে লোকাল সেশনও পরিষ্কার */
+    if (state.session && !state.session.isAdmin){
+      state.session = null; DB.save(DB.KEY_S, null); renderHeader();
+    }
+  }
+});
+
+/* Firestore রিয়েল-টাইম টুর্নামেন্ট লিসেনার */
+let fbUnsub = null;
+function startFirestoreListener(){
+  if (fbUnsub) fbUnsub();
+  try {
+    const col = collection(db, "tournaments");
+    const q = query(col, where("approval","==","approved"));
+    fbUnsub = onSnapshot(q, snap => {
+      const remote = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+      if (remote.length){
+        /* মার্জ: Firestore ডেটা + লোকাল (duplicate id এড়িয়ে) */
+        const map = new Map();
+        state.tournaments.forEach(t=>map.set(t.id,t));
+        remote.forEach(t=>map.set(t.id,t));
+        state.tournaments = [...map.values()];
+        state.fbReady = true;
+        DB.save(DB.KEY_T, state.tournaments);
+        if (location.hash === "" || location.hash === "#/" || location.hash === "#/") render();
+      }
+    }, err => {
+      console.warn("Firestore listener:", err);
+    });
+  } catch(err){ console.warn(err); }
+}
+
+/* ============================================================
+   ২০. ইনিশিয়ালাইজ
+   ============================================================ */
+function init(){
+  try { const s = localStorage.getItem("theme"); if (s) document.documentElement.dataset.theme = s; } catch(_){}
+  seedIfEmpty();
+  renderHeader();
+  renderCookieBanner();
+  renderRoute();
+  startFirestoreListener();
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
