@@ -1716,6 +1716,162 @@ function startFirestoreListener(){
 /* ============================================================
    ২০. ইনিশিয়ালাইজ
    ============================================================ */
+
+/* ===== MatherDak আপডেট ===== */
+const SITE_FEE=5, SITE_BKASH="01886803000";
+APP.adminEmail="likhunmd31@gmail.com"; APP.supportEmail=APP.adminEmail; APP.supportPhone=SITE_BKASH;
+const THANAS={
+"সাতক্ষীরা":"সাতক্ষীরা সদর,কালিগঞ্জ,শ্যামনগর,আশাশুনি,দেবহাটা,কলারোয়া,তালা,পাটকেলঘাটা",
+"রংপুর":"কোতোয়ালি,বদরগঞ্জ,গঙ্গাচড়া,কাউনিয়া,মিঠাপুকুর,পীরগাছা,পীরগঞ্জ,তারাগঞ্জ",
+"খুলনা":"খুলনা সদর,সোনাডাঙ্গা,খালিশপুর,দৌলতপুর,খান জাহান আলী,বটিয়াঘাটা,দাকোপ,ডুমুরিয়া,দিঘলিয়া,কয়রা,পাইকগাছা,ফুলতলা,রূপসা,তেরখাদা",
+"যশোর":"যশোর সদর,অভয়নগর,বাঘারপাড়া,চৌগাছা,ঝিকরগাছা,কেশবপুর,মনিরামপুর,শার্শা",
+"ঢাকা":"মিরপুর,উত্তরা,ধানমন্ডি,গুলশান,মোহাম্মদপুর,বাড্ডা,যাত্রাবাড়ী,সাভার,ধামরাই,কেরানীগঞ্জ,দোহার,নবাবগঞ্জ"};
+const thanaOpts=d=>(THANAS[d]||"").split(",").filter(Boolean).map(x=>`<option value="${x}">`).join("");
+const E=escapeHtml, field=(l,h)=>`<div class="field"><label>${l}</label>${h}</div>`;
+
+const _filtered=getFiltered;
+getFiltered=function(){
+  const q=state.query, s=q.trim().toLowerCase(), th=(state.thana||"").trim();
+  state.query=""; let l=_filtered(); state.query=q;
+  return l.filter(t=>(!th||(t.thana||"").includes(th)) && (!s||[t.title,t.venue,t.organizer,t.district,t.thana,SPORT_LABEL[t.sport]].join(" ").toLowerCase().includes(s)));
+};
+const _render=render;
+render=function(){
+  if(!$("#cardGrid")) return;
+  if(state.thanaFor!==state.district){ state.thanaFor=state.district; state.thana=""; const i=$("#thanaInput"); if(i){i.value=""; $("#thanaList").innerHTML=thanaOpts(state.district);} }
+  _render();
+};
+const _home=renderHome;
+renderHome=function(){
+  if(location.hash==="#/my") return renderMine();
+  _home(); state.thana=""; state.thanaFor=state.district;
+  $("#districtPicker").insertAdjacentHTML("afterend",`<input class="district-search" id="thanaInput" list="thanaList" placeholder="থানা নির্বাচন করুন বা লিখুন" style="flex:1 1 200px;width:auto;margin:0;min-height:48px"><datalist id="thanaList">${thanaOpts(state.district)}</datalist>`);
+  $("#thanaInput").addEventListener("input",e=>{ if(!state.district){toast("আগে জেলা নির্বাচন করুন"); e.target.value=""; return;} state.thana=e.target.value; render(); });
+};
+
+/* লগইন: ফোন ছাড়া */
+openPhoneCompletionModal=async function(b){
+  if(String(b.uid).startsWith("demo")){ toast("গুগল লগইন হয়নি, আবার চেষ্টা করুন"); return; }
+  const old=await getDoc(doc(db,"users",b.uid)).then(s=>s.data()).catch(()=>null);
+  const u={...b,id:b.uid,name:old?.name||b.name,phone:old?.phone||""};
+  state.session=u; state.users=state.users.filter(x=>x.uid!==u.uid).concat(u);
+  DB.save(DB.KEY_U,state.users); DB.save(DB.KEY_S,u);
+  setDoc(doc(db,"users",u.uid),{uid:u.uid,name:u.name,email:u.email,avatar:u.avatar},{merge:true}).catch(()=>{});
+  closeModal(); renderHeader(); toast("✅ লগইন সফল"); if(!u.phone) navigate("#/profile");
+};
+const _profile=renderProfile;
+renderProfile=function(){
+  _profile(); const s=state.session; if(!s) return;
+  $(".profile-card").insertAdjacentHTML("afterend",`<div class="profile-card">${field("আপনার নাম",`<input id="uName" value="${E(s.name)}">`)}${field("বৈধ মোবাইল নম্বর",`<input id="uPhone" type="tel" maxlength="11" value="${E(s.phone||"")}">`)}<button class="btn btn-primary" id="uSave">প্রোফাইল সেভ করুন</button></div>`);
+  $("#uSave").onclick=async()=>{
+    const name=$("#uName").value.trim(), phone=$("#uPhone").value.trim();
+    if(!name||!isBangladeshPhone(phone)) return toast("নাম ও সঠিক মোবাইল নম্বর দিন");
+    Object.assign(s,{name,phone}); DB.save(DB.KEY_S,s);
+    state.users=state.users.filter(x=>x.uid!==s.uid).concat(s); DB.save(DB.KEY_U,state.users);
+    try{ await setDoc(doc(db,"users",s.uid),{name,phone},{merge:true}); toast("✅ সেভ হয়েছে"); renderProfile(); }catch(_){ toast("সার্ভারে সেভ হয়নি"); }
+  };
+};
+
+/* পোস্ট: থানা ও দলের ধরন */
+let extra=null;
+const _save=DB.save;
+DB.save=function(k,v){ if(extra&&k===DB.KEY_T){ Object.assign(v[v.length-1],extra); extra=null; } _save.call(DB,k,v); };
+const _post=renderPost;
+renderPost=function(){
+  _post(); if(!state.session) return;
+  const d=$("#pDistrict"), sp=$("#pSport");
+  d.parentElement.insertAdjacentHTML("afterend",field("থানা",`<input id="pThana" list="pThanas" placeholder="থানা বেছে নিন বা লিখুন"><datalist id="pThanas">${thanaOpts(d.value)}</datalist>`));
+  sp.parentElement.insertAdjacentHTML("afterend",field("খেলার ধরন (প্রতি দলে কতজন)",`<select id="pSize"></select>`));
+  const sizes=()=>{ $("#pSize").innerHTML=Array.from({length:sp.value==="badminton"?2:11},(_,i)=>`<option value="${i+1}">${i+1} v ${i+1}</option>`).join(""); };
+  sizes(); sp.onchange=sizes; d.onchange=()=>$("#pThanas").innerHTML=thanaOpts(d.value);
+  $("#pMax").parentElement.querySelector("label").textContent="মোট কয়টি দল (১ v ১ হলে কয়জন)";
+  $("#pFee").parentElement.querySelector("label").textContent="প্রতি দলের এন্ট্রি ফি (টাকা)";
+  $("#pSubmit").addEventListener("click",()=>{ extra={teamSize:+$("#pSize").value,thana:$("#pThana").value.trim()}; },true);
+};
+
+/* জয়েন ও পেমেন্ট */
+const shrink=f=>new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>{ const k=Math.min(1,900/Math.max(i.width,i.height)), c=document.createElement("canvas"); c.width=i.width*k; c.height=i.height*k; c.getContext("2d").drawImage(i,0,0,c.width,c.height); res(c.toDataURL("image/jpeg",.6)); }; i.onerror=rej; i.src=URL.createObjectURL(f); });
+const payBox=(id,title,num,amt)=>`<div class="detail-card" style="border:2px solid var(--text)"><b>${title}: ${formatBdt(amt)} (Send Money)</b><div style="display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap"><span style="font-size:26px;font-weight:700;color:var(--text)">${E(num)}</span><button class="btn btn-ghost btn-sm" data-copy="${E(num)}">কপি</button></div>${field("ট্রানজেকশন আইডি",`<input id="${id}Trx">`)}${field("পেমেন্টের স্ক্রিনশট",`<input id="${id}Img" type="file" accept="image/*">`)}</div>`;
+openJoinModal=function(t){
+  const u=state.session;
+  if(/^t[1-6]$/.test(t.id)) return toast("এটি ডেমো টুর্নামেন্ট, টাকা পাঠাবেন না");
+  if(!u?.uid){ toast("আগে গুগল দিয়ে লগইন করুন"); return googleLogin(); }
+  if((t.joined||0)>=t.max) return toast("সিট ফুল");
+  const n=t.teamSize||1;
+  openModal(`<div class="modal-head"><h3 class="modal-title">${E(t.title)} (${n} v ${n})</h3><button class="modal-close" id="jx">✕</button></div>
+  ${n>1?field("টিমের নাম",`<input id="jTeam">`):""}
+  ${Array.from({length:n},(_,i)=>field(`খেলোয়াড় ${i+1}`,`<input class="jn" placeholder="নাম" value="${i?"":E(u.name)}"><input class="jp mt8" type="tel" maxlength="11" placeholder="01XXXXXXXXX" value="${i?"":E(u.phone||"")}">`)).join("")}
+  ${payBox("o","আয়োজকের বিকাশে এন্ট্রি ফি",t.organizerBkash,t.fee)}
+  ${payBox("s","ওয়েবসাইট ফি",SITE_BKASH,SITE_FEE)}
+  <button class="btn btn-primary" style="width:100%" id="jGo">জয়েন করুন</button>`);
+  $("#jx").onclick=closeModal;
+  $$("[data-copy]").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>toast("নম্বর কপি হয়েছে")));
+  $("#jGo").onclick=async e=>{
+    const players=$$(".jn").map((x,i)=>({name:x.value.trim(),phone:$$(".jp")[i].value.trim()}));
+    const team=$("#jTeam")?.value.trim()||players[0].name, trx=$("#oTrx").value.trim(), siteTrx=$("#sTrx").value.trim();
+    const a=$("#oImg").files[0], b=$("#sImg").files[0];
+    if(!team||players.some(p=>!p.name||!isBangladeshPhone(p.phone))) return toast("সব খেলোয়াড়ের নাম ও সঠিক নম্বর দিন");
+    if(new Set(players.map(p=>p.phone)).size<n) return toast("একই নম্বর দুইবার দেওয়া যাবে না");
+    if(!trx||!siteTrx||!a||!b) return toast("দুটি ট্রানজেকশন আইডি ও স্ক্রিনশট দিন");
+    const btn=e.target; btn.disabled=true;
+    try{
+      await addDoc(collection(db,"payments"),{uid:u.uid,tournamentId:t.id,tournamentTitle:t.title,userName:team,phone:players[0].phone,players,amount:t.fee,siteFee:SITE_FEE,method:"bkash",trx,siteTrx,shot:await shrink(a),siteShot:await shrink(b),status:"pending",createdAt:Date.now()});
+      openModal(`<h3 class="modal-title">✅ আপনি সফলভাবে এই টুর্নামেন্টটিতে অংশগ্রহণ করেছেন</h3><p class="mt8">কর্তৃপক্ষ যাচাই করার পরে আপনি কনফার্ম হবেন।</p><button class="btn btn-primary" id="jx">ঠিক আছে</button>`); $("#jx").onclick=closeModal;
+    }catch(err){ console.warn(err); btn.disabled=false; toast("জমা হয়নি, আবার চেষ্টা করুন। আবার টাকা পাঠাবেন না।",5000); }
+  };
+};
+
+/* আমার টুর্নামেন্ট */
+const stat=p=>p.status==="paid"?"✅ কনফার্ম":p.status==="rejected"?"❌ বাতিল":"⏳ যাচাই চলছে";
+function renderMine(){
+  const l=state.payments.filter(p=>p.uid&&p.uid===state.session?.uid);
+  $("#app").innerHTML=`<div class="profile-wrap"><h1 class="detail-title">আমার অংশগ্রহণ করা টুর্নামেন্ট</h1>${l.map(p=>`<div class="profile-card mt16"><h3><a href="#/tournament/${E(p.tournamentId)}">${E(p.tournamentTitle)}</a></h3><p>${E(p.userName)} · ${stat(p)}</p><p>${(p.players||[]).map(x=>E(x.name)+" ("+E(x.phone)+")").join(", ")}</p></div>`).join("")||`<p class="mt16">${state.session?"এখনো কোনো টুর্নামেন্টে অংশ নেননি।":"দেখতে লগইন করুন।"}</p>`}</div>`;
+}
+$(".header-actions").insertAdjacentHTML("afterbegin",`<a class="btn btn-ghost btn-sm" href="#/my">আমার টুর্নামেন্ট</a>`);
+
+/* অ্যাডমিন */
+const _admin=renderAdmin;
+renderAdmin=function(){
+  if(state.session?.isAdmin&&auth.currentUser?.email===APP.adminEmail) return _admin();
+  $("#app").innerHTML=`<div class="detail-wrap"><div class="empty"><h3 class="empty-title">অ্যাডমিন গুগল অ্যাকাউন্টে লগইন করুন</h3><button class="btn btn-primary mt16" id="al">গুগল দিয়ে লগইন</button></div></div>`;
+  $("#al").onclick=googleLogin;
+};
+const _tab=renderAdminTab;
+renderAdminTab=function(tab){
+  if(tab!=="payments") return _tab(tab);
+  const used=state.payments.flatMap(p=>[p.trx,p.siteTrx]);
+  const shot=(x,id)=>x?`<a data-img href="${E(x)}"><img src="${E(x)}" width="60"></a><br>${E(id)}${used.filter(v=>v===id).length>1?" ⚠️ ডুপ্লিকেট":""}`:"—";
+  $("#adminContent").innerHTML=`<div class="admin-panel" style="overflow:auto"><h3>পেমেন্ট যাচাই</h3><table class="admin-table"><tr><th>টুর্নামেন্ট ও দল</th><th>এন্ট্রি ফি</th><th>সাইট ফি</th><th>অ্যাকশন</th></tr>${state.payments.map(p=>`<tr><td>${E(p.tournamentTitle)}<br><b>${E(p.userName)}</b><br>${(p.players||[]).map(x=>E(x.name)+" "+E(x.phone)).join("<br>")}</td><td>${formatBdt(p.amount)}<br>${shot(p.shot,p.trx)}</td><td>${shot(p.siteShot,p.siteTrx)}</td><td>${stat(p)}${p.status==="pending"?`<div class="admin-actions"><button class="admin-btn ok" data-ok="${E(p.id)}">কনফার্ম</button><button class="admin-btn no" data-no="${E(p.id)}">বাতিল</button></div>`:""}</td></tr>`).join("")}</table></div>`;
+  $$("[data-img]").forEach(a=>a.onclick=e=>{e.preventDefault(); openModal(`<img src="${E(a.getAttribute("href"))}" style="width:100%">`);});
+  const decide=async(id,status)=>{
+    const p=state.payments.find(x=>x.id===id), t=state.tournaments.find(x=>x.id===p.tournamentId);
+    if(status==="paid"&&(!t||(t.joined||0)>=t.max)) return toast("সিট ফুল বা টুর্নামেন্ট নেই");
+    try{
+      await updateDoc(doc(db,"payments",id),{status});
+      if(status==="paid") await updateDoc(doc(db,"tournaments",t.id),{joined:(t.joined||0)+1});
+    }catch(_){ toast("আপডেট হয়নি"); }
+  };
+  $$("[data-ok]").forEach(b=>b.onclick=()=>decide(b.dataset.ok,"paid"));
+  $$("[data-no]").forEach(b=>b.onclick=()=>decide(b.dataset.no,"rejected"));
+};
+const _policy=renderPolicy;
+renderPolicy=function(w){ _policy(w); if(w==="contact") $("#app").innerHTML=$("#app").innerHTML.replace("ঢাকা, বাংলাদেশ","কালিগঞ্জ, সাতক্ষীরা"); };
+
+let subs=[];
+onAuthStateChanged(auth,u=>{
+  subs.forEach(f=>f()); subs=[]; state.payments=[]; if(!u) return;
+  const admin=u.email===APP.adminEmail, c=collection(db,"payments");
+  subs.push(onSnapshot(admin?c:query(c,where("uid","==",u.uid)),s=>{
+    state.payments=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>b.createdAt-a.createdAt);
+    if(location.hash==="#/my") renderMine();
+    if(location.hash==="#/admin") renderAdmin();
+  },e=>console.warn(e)));
+  if(admin) subs.push(onSnapshot(collection(db,"tournaments"),s=>{
+    const m=new Map(state.tournaments.map(t=>[t.id,t])); s.docs.forEach(d=>m.set(d.id,{...d.data(),id:d.id}));
+    state.tournaments=[...m.values()]; if(location.hash==="#/admin") renderAdmin();
+  }));
+});
+
 function init(){
   try { const s = localStorage.getItem("theme"); if (s) document.documentElement.dataset.theme = s; } catch(_){}
   seedIfEmpty();
