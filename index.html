@@ -186,7 +186,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
  <img class="brand-logo" src="https://i.ibb.co.com/274shhSg/image-68f00ac8.jpg" alt="MatherDak লোগো" />
  <span class="brand-name">MatherDak</span>
  </a>
- <p>বাংলাদেশের সব জেলার লাইভ স্পোর্টস টুর্নামেন্ট খুঁজুন, জয়েন করুন, নিরাপদে পেমেন্ট করুন।</p>
+ <p>বাংলাদেশের সব জেলার অনুমোদিত স্পোর্টস টুর্নামেন্ট খুঁজুন এবং আয়োজকের নিয়ম অনুযায়ী অংশগ্রহণ করুন।</p>
  </div>
  <div class="footer-col">
  <h4>প্ল্যাটফর্ম</h4>
@@ -197,7 +197,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
  <a href="#/feed">ফিড</a>
  <a href="#/post">টুর্নামেন্ট পোস্ট</a>
  <a href="#/profile">আমার প্রোফাইল</a>
- <a href="#/admin">অ্যাডমিন প্যানেল</a>
+ 
  </div>
  <div class="footer-col">
  <h4>সাপোর্ট</h4>
@@ -213,7 +213,25 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
  <a href="#/cookies">কুকি পলিসি</a>
  </div>
  </div>
- <div class="footer-bottom">
+ 
+  <section class="trust" aria-label="Trusted by" style="margin-top:28px;padding:24px 0">
+   <div class="container">
+    <h3 style="text-align:center;margin-bottom:6px">Trusted by</h3>
+    <p style="text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:18px">আমাদের অনুমোদিত পার্টনার ওয়েবসাইট</p>
+    <div style="display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap">
+     <a href="https://mustlookgenz.wasmer.app/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:var(--bg)">
+      <img src="https://www.google.com/s2/favicons?domain=mustlookgenz.wasmer.app&sz=128" alt="Must Look GenZ logo" width="36" height="36">
+      <span><b style="display:block;color:var(--text)">Must Look GenZ</b><small style="color:var(--text-muted)">mustlookgenz.wasmer.app</small></span>
+     </a>
+     <a href="https://meghnin.wasmer.app/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:12px;padding:12px 16px;background:var(--bg)">
+      <img src="https://www.google.com/s2/favicons?domain=meghnin.wasmer.app&sz=128" alt="Meghnin logo" width="36" height="36">
+      <span><b style="display:block;color:var(--text)">Meghnin</b><small style="color:var(--text-muted)">meghnin.wasmer.app</small></span>
+     </a>
+    </div>
+   </div>
+  </section>
+
+  <div class="footer-bottom">
  <span>© ২০২৫ MatherDak। সর্বস্বত্ব সংরক্ষিত।</span>
  <span class="credit">Website Designed &amp; Created by
  <span class="author">Likhun</span>
@@ -300,8 +318,8 @@ const DISTRICTS = [
 ];
 const UNIQUE_DISTRICTS = [...new Map(DISTRICTS.map(d=>[d[0],d])).values()].sort((a,b)=>a[0].localeCompare(b[0],"bn"));
 
-const SPORT_LABEL = { badminton:"ব্যাডমিন্টন", cricket:"ক্রিকেট", football:"ফুটবল" };
-const SPORT_ICON = { badminton:"🏸", cricket:"🏏", football:"⚽" };
+const SPORT_LABEL = { badminton:"ব্যাডমিন্টন", cricket:"ক্রিকেট", football:"ফুটবল", volleyball:"ভলিবল", kabaddi:"হাডুডু", running:"দৌড় প্রতিযোগিতা", swimming:"সাঁতার", basketball:"বাস্কেটবল", tabletennis:"টেবিল টেনিস", chess:"দাবা", handball:"হ্যান্ডবল", hockey:"হকি", athletics:"অ্যাথলেটিক্স", carrom:"ক্যারম", cycling:"সাইক্লিং" };
+const SPORT_ICON = { badminton:"🏸", cricket:"🏏", football:"⚽", volleyball:"🏐", kabaddi:"🤼", running:"🏃", swimming:"🏊", basketball:"🏀", tabletennis:"🏓", chess:"♟️", handball:"🤾", hockey:"🏑", athletics:"🥇", carrom:"🎯", cycling:"🚴" };
 
 /* ============================================================
  ২. স্টোরেজ (localStorage ফলব্যাক)
@@ -531,7 +549,7 @@ function renderHome(){
  $("#app").innerHTML = `
  <section class="hero container">
  <h1 class="hero-tagline">আপনার জেলার লাইভ স্পোর্টস টুর্নামেন্ট, এক জায়গায়</h1>
- <p class="hero-sub">ব্যাডমিন্টন, ক্রিকেট, ফুটবল — আপনার জেলায় কোন টুর্নামেন্ট চলছে, কতজন জয়েন করেছে, কত ফি — সব দেখুন, সরাসরি জয়েন করুন।</p>
+ <p class="hero-sub">বাংলাদেশের যেকোনো জেলা থেকে অনুমোদিত টুর্নামেন্ট খুঁজুন, বিস্তারিত দেখুন এবং অংশগ্রহণের আবেদন করুন।</p>
 
  <div class="location-bar" role="region" aria-label="জেলা নির্বাচন">
  <div class="location-row">
@@ -662,7 +680,7 @@ function getFiltered(){
  (t.venue||"").toLowerCase().includes(q) ||
  (t.organizer||"").toLowerCase().includes(q) ||
  (t.district||"").toLowerCase().includes(q) ||
- SPORT_LABEL[t.sport].toLowerCase().includes(q)
+ (SPORT_LABEL[t.sport]||t.sport||"").toLowerCase().includes(q)
  );
  }
  if (state.sort==="distance") list.sort((a,b)=>(a.distance??9999)-(b.distance??9999));
@@ -935,7 +953,7 @@ function renderPost(){
  <p class="section-desc mt8">সব তথ্য সঠিকভাবে দিন — অ্যাডমিন যাচাই করে অনুমোদন করবেন। অনুমোদনের আগে টুর্নামেন্ট পাবলিকলি দেখা যাবে না।</p>
  <div class="detail-card mt16">
  <div class="field"><label>টুরনামেন্টের নাম</label><input id="pTitle" placeholder="যেমন: ঢাকা ব্যাডমিন্টন ওপেন" /></div>
- <div class="field"><label>স্পোর্ট</label><select id="pSport"><option value="badminton">ব্যাডমিন্টন</option><option value="cricket">ক্রিকেট</option><option value="football">ফুটবল</option></select></div>
+ <div class="field"><label>স্পোর্ট</label><select id="pSport"><option value="badminton">ব্যাডমিন্টন</option><option value="cricket">ক্রিকেট</option><option value="football">ফুটবল</option><option value="volleyball">ভলিবল</option><option value="kabaddi">হাডুডু</option><option value="running">দৌড় প্রতিযোগিতা</option><option value="swimming">সাঁতার</option><option value="basketball">বাস্কেটবল</option><option value="tabletennis">টেবিল টেনিস</option><option value="chess">দাবা</option><option value="handball">হ্যান্ডবল</option><option value="hockey">হকি</option><option value="athletics">অ্যাথলেটিক্স</option><option value="carrom">ক্যারম</option><option value="cycling">সাইক্লিং</option></select></div>
  <div class="field"><label>জেলা</label><select id="pDistrict">${districtOptions}</select></div>
  <div class="field"><label>মাঠের নাম</label><input id="pVenue" placeholder="যেমন: মিরপুর ইনডোর স্টেডিয়াম" /></div>
  <div class="field"><label>শুরুর তারিখ ও সময়</label><input id="pStart" type="datetime-local" /></div>
@@ -1072,7 +1090,7 @@ function renderProfile(){
  </div>
  <div class="mt16" style="display:flex;gap:8px;flex-wrap:wrap">
  <a class="btn btn-primary btn-sm" href="#/post">নতুন টুরনামেন্ট পোস্ট</a>
- ${s.isAdmin? `<a class="btn btn-ghost btn-sm" href="#/admin">অ্যাডমিন প্যানেল</a>`: ""}
+ 
  <button class="btn btn-ghost btn-sm" id="profLogout">লগআউট</button>
  </div>
  </div>
@@ -1445,7 +1463,7 @@ function renderRoute(){
  }
  switch(hash){
  case "#/post": renderPost(); return;
- case "#/admin": renderAdmin(); return;
+ case "#/admin": renderHome(); return;
  case "#/profile": renderProfile(); return;
  case "#/privacy": renderPolicy("privacy"); return;
  case "#/terms": renderPolicy("terms"); return;
@@ -1522,24 +1540,20 @@ let fbUnsub = null;
 function startFirestoreListener(){
  if (fbUnsub) fbUnsub();
  try {
- const col = collection(db, "tournaments");
- const q = query(col, where("approval","==","approved"));
- fbUnsub = onSnapshot(q, snap => {
- const remote = snap.docs.map(d => ({ id:d.id,...d.data() }));
- if (remote.length){
- /* মার্জ: Firestore ডেটা + লোকাল (duplicate id এড়িয়ে) */
- const map = new Map();
- state.tournaments.forEach(t=>map.set(t.id,t));
- remote.forEach(t=>map.set(t.id,t));
- state.tournaments = [...map.values()];
- state.fbReady = true;
- DB.save(DB.KEY_T, state.tournaments);
- if (location.hash === "" || location.hash === "#/" || location.hash === "#/") render();
- }
- }, err => {
- console.warn("Firestore listener:", err);
- });
- } catch(err){ console.warn(err); }
+  const col = collection(db, "tournaments");
+  const q = query(col, where("approval","==","approved"));
+  fbUnsub = onSnapshot(q, snap => {
+   const remote = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+   // Do not retain stale local/demo/cache tournaments when Firestore returns an empty result.
+   state.tournaments = remote;
+   state.fbReady = true;
+   DB.save(DB.KEY_T, remote);
+   if (location.hash === "" || location.hash === "#/" || location.hash === "#") render();
+  }, err => {
+   console.error("Firestore tournament listener:", err);
+   toast("টুর্নামেন্ট লোড করা যায়নি। Firebase Rules/নেটওয়ার্ক পরীক্ষা করুন।", 4500);
+  });
+ } catch(err){ console.error(err); }
 }
 
 /* ============================================================
@@ -1547,7 +1561,7 @@ function startFirestoreListener(){
  ============================================================ */
 
 /* ===== MatherDak আপডেট ===== */
-const SITE_FEE=5, SITE_BKASH="01886803000";
+const SITE_FEE=20, SITE_BKASH="01886803000";
 APP.adminEmail="likhunmd31@gmail.com"; APP.supportEmail=APP.adminEmail; APP.supportPhone=SITE_BKASH;
 const THANAS={
 "সাতক্ষীরা":"সাতক্ষীরা সদর,কালিগঞ্জ,শ্যামনগর,আশাশুনি,দেবহাটা,কলারোয়া,তালা,পাটকেলঘাটা",
@@ -1693,11 +1707,11 @@ onAuthStateChanged(auth,u=>{
  subs.push(onSnapshot(admin?c:query(c,where("uid","==",u.uid)),s=>{
  state.payments=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>b.createdAt-a.createdAt);
  if(location.hash==="#/my") renderMine();
- if(location.hash==="#/admin") renderAdmin();
+ if(location.hash==="#/admin") renderHome();
  },e=>console.warn(e)));
  if(admin) subs.push(onSnapshot(collection(db,"tournaments"),s=>{
  const m=new Map(state.tournaments.map(t=>[t.id,t])); s.docs.forEach(d=>m.set(d.id,{...d.data(),id:d.id}));
- state.tournaments=[...m.values()]; if(location.hash==="#/admin") renderAdmin();
+ state.tournaments=[...m.values()]; if(location.hash==="#/admin") renderHome();
  }));
 });
 
@@ -1822,7 +1836,7 @@ function renderLFP(){
     openModal(`
       <div class="modal-head"><h3 class="modal-title">খেলোয়াড় খুঁজুন পোস্ট</h3><button class="modal-close" data-close>✕</button></div>
       <div class="field"><label>শিরোনাম</label><input id="lfpTitle" placeholder="যেমন: কালিগঞ্জে ক্রিকেটের জন্য ২ জন প্রয়োজন"></div>
-      <div class="field"><label>স্পোর্ট</label><select id="lfpSport"><option value="cricket">ক্রিকেট</option><option value="football">ফুটবল</option><option value="badminton">ব্যাডমিন্টন</option></select></div>
+      <div class="field"><label>স্পোর্ট</label><select id="lfpSport"><option value="cricket">ক্রিকেট</option><option value="football">ফুটবল</option><option value="badminton">ব্যাডমিন্টন</option><option value="volleyball">ভলিবল</option><option value="kabaddi">হাডুডু</option><option value="running">দৌড় প্রতিযোগিতা</option><option value="swimming">সাঁতার</option><option value="basketball">বাস্কেটবল</option><option value="tabletennis">টেবিল টেনিস</option><option value="chess">দাবা</option><option value="handball">হ্যান্ডবল</option><option value="hockey">হকি</option><option value="athletics">অ্যাথলেটিক্স</option><option value="carrom">ক্যারম</option><option value="cycling">সাইক্লিং</option></select></div>
       <div class="field"><label>জেলা</label><input id="lfpDist" value="${escapeHtml(state.district||"")}" placeholder="জেলা"></div>
       <div class="field"><label>থানা</label><input id="lfpThana" value="${escapeHtml(state.thana||"")}" placeholder="থানা"></div>
       <div class="field"><label>কতজন প্রয়োজন</label><input id="lfpNeed" type="number" min="1" value="1"></div>
@@ -1881,7 +1895,7 @@ function renderTeams(){
     openModal(`
       <div class="modal-head"><h3 class="modal-title">নতুন টিম</h3><button class="modal-close" data-close>✕</button></div>
       <div class="field"><label>টিমের নাম</label><input id="tmName" placeholder="যেমন: কালিগঞ্জ ইউনাইটেড"></div>
-      <div class="field"><label>স্পোর্ট</label><select id="tmSport"><option value="football">ফুটবল</option><option value="cricket">ক্রিকেট</option><option value="badminton">ব্যাডমিন্টন</option></select></div>
+      <div class="field"><label>স্পোর্ট</label><select id="tmSport"><option value="football">ফুটবল</option><option value="cricket">ক্রিকেট</option><option value="badminton">ব্যাডমিন্টন</option><option value="volleyball">ভলিবল</option><option value="kabaddi">হাডুডু</option><option value="running">দৌড় প্রতিযোগিতা</option><option value="swimming">সাঁতার</option><option value="basketball">বাস্কেটবল</option><option value="tabletennis">টেবিল টেনিস</option><option value="chess">দাবা</option><option value="handball">হ্যান্ডবল</option><option value="hockey">হকি</option><option value="athletics">অ্যাথলেটিক্স</option><option value="carrom">ক্যারম</option><option value="cycling">সাইক্লিং</option></select></div>
       <div class="field"><label>জেলা</label><input id="tmDist" value="${escapeHtml(state.district||"")}"></div>
       <button class="btn btn-primary" style="width:100%" id="tmSave">তৈরি করুন</button>
     `);
